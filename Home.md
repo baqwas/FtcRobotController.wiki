@@ -48,4 +48,4 @@ When performing these commands, substitute the proper values for local and remot
 $ adb pull /sdcard/VisionPortal*.* ~/Downloads
 #### A More Productive Method for File Transfer
 In Android Studio, drill down from the menu bar: _View_ --> _Tool Windows_ --> _Device Explorer_ --> _Files_ (tab) --> _sdcard_
-The files will be listed with the following nomenclature: `VisionPortal-CameraFrameCapture-n.png` where n is a six-digit number starting at 000000 and increasing sequentially. For example, _Vision-CameraFrameCapture-000000.png_ for the first file. You can select all the files you wish to transfer to another location (perhaps on your Dev computer) in a single operation.
+The files will be listed with the following nomenclature: `VisionPortal-CameraFrameCapture-n.png` where n is a six-digit number starting at 000000 and increasing sequentially. For example, `Vision-CameraFrameCapture-000000.png` for the first file. You can select all the files you wish to transfer to another location (perhaps on your Dev computer) in a single operation.
