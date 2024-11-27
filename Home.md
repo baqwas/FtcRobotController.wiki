@@ -36,14 +36,14 @@ There are two options for this operation - push and pull.
 #### Push  
 Push will transfer files from the Dev computer to the Android device:
 ```
-$ adb push _local_ _remote_
+$ adb push local remote
 ```
 #### Pull  
 Pull will transfer files from the Android device to the Dev computer  
 ```
-$ adb pull _remote_ _local_
+$ adb pull remote local
 ```
-When performing these commands, substitute the proper values for local and remote. These should be folder or filenames on the respective computers.
+When performing these commands, substitute the proper values for _local_ and _remote_. These should be folder or filenames on the respective computers.
 #### Example
 $ adb pull /sdcard/VisionPortal*.* ~/Downloads
 #### A More Productive Method for File Transfer
