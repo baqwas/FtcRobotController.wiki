@@ -25,6 +25,6 @@ $
 ### Install FTC Software
 In the event that the REV Hardware client is unsupported on your computer but you still need to upload the FTC software external to Android Studio, you can use adb as shown below to perform the operation:
 ```
-adb install path_to_apk
+$ adb install path_to_apk
 ```
 An APK file, or Android Package Kit, is a file format used for the distribution and installation of Android apps.  
