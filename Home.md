@@ -5,4 +5,4 @@ This repository is a fork. As my favorite philosopher, Yogi Berra, said, "When y
 Some notes for myself:
 
 * [Android Debug Bridge](https://github.com/baqwas/FtcRobotController/wiki/Android-Debug-Bridge)
-* [scrcpy]()  
+* [scrcpy](https://github.com/baqwas/FtcRobotController/wiki/scrcpy)  
