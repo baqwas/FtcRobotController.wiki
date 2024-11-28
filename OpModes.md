@@ -21,7 +21,7 @@ The evaluation OpModes in this repository have been adapted from the _Concept_ s
 * Sensor - basic code that can be used in other OpModes when the robot is using the corresponding sensor
 * Servo - exercises in servo operations that can be applied to appropriately configured robots
 * Slide - a variation of control arm exercises for pick and place operations
-* Vision - code for using optical sensors such as webcams and HuskyLens
+* [Vision](https://github.com/baqwas/FtcRobotController/wiki/Vision) - code for using optical sensors such as webcams and HuskyLens
 
 All these OpModes will require changes for seasonal match uses. While these OpModes can be used for the testing of individual components, they are not intended to be representative of any full-fledged solution for the Autonomous and TeleOp periods. These OpModes, however, do provide a basic introduction to the operation of individual components in robots for FTC matches.
 
