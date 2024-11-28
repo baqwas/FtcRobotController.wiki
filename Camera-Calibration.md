@@ -34,16 +34,18 @@ Distortion coefficients:
 ```
 Camera matrix:  
 ```math
-
-[[1.98359338e+03 0.00000000e+00 1.94538620e+03]
- [0.00000000e+00 1.98059402e+03 1.04696574e+03]
- [0.00000000e+00 0.00000000e+00 1.00000000e+00]]
+\begin{bmatrix}
+1.98359338e+03 & 0.00000000e+00 & 1.94538620e+03 \\
+0.00000000e+00 & 1.98059402e+03 & 1.04696574e+03 \\
+0.00000000e+00 & 0.00000000e+00 & 1.00000000e+00
 \end{bmatrix}
 ```
-
 Distortion coefficients:
-[[-0.01681383  0.25496177  0.00746352  0.0037108  -0.48108319]]
-
+```math
+\begin{bmatrix}
+-0.01681383 & 0.25496177 & 0.00746352 & 0.0037108 & -0.48108319
+\end{bmatrix}
+```
 We will use OpenCV examples to calibrate the camera. The basic principles for the calibration are outlined at the following page. This tutorial will skip the discussion on the underlying principles since you can do a better reading it than I can in explaining it. We need to determine two sets of calibration parameters:
 
     • The distortion coefficients and
@@ -53,39 +55,40 @@ The first step in calibrating the camera to derive the parameters is to prepare 
 
 The recommended minimum number of test images for a basic calibration exercise is ten images. OpenCV 
 
-There are two types of data estimated from processing the test images:
+There are two types of data estimated from processing the test images:  
+* image points consisting of 2D data
+* object points consisting of 3D data
 
-    • image points consisting of 2D data
-    • object points consisting of 3D data
-
-We will perform the basic calibration of the camera using the example code from the OpenCV site. This calibration will be performed with two datasets:
-
-    • The test images from OpenCV
-    • The images captured by the user from the camera under calibration
+We will perform the basic calibration of the camera using the example code from the OpenCV site. This calibration will be performed with two datasets:  
+* The test images from OpenCV
+* The images captured by the user from the camera under calibration
 
 The first part of the sample code initializes the runtime parameters:
-    • Rows and columns data the grid pattern
-    • The folder where the test images reside
+* Rows and columns data the grid pattern
+* The folder where the test images reside
 
-The code then iterates through each image for the following information:
+The code then iterates through each image for the following information:  
+* The corners of each inner square in the test image
+* image points consisting of 2D data
+* object points consisting of 3D data
 
-    • The corners of each inner square in the test image
-    • image points consisting of 2D data
-    • object points consisting of 3D data
+Then the corners are drawn on the current image and displayed to the user.
 
-Then  the corners are drawn on the current image and displayed to the user.
-
-After completing this analysis for the all the test images, the code uses OpenCV method called calibrateCamera to obtain the values for:
-    • Camera Matrix
-    • Distortion Coefficients
+After completing this analysis for the all the test images, the code uses OpenCV method called **calibrateCamera** to obtain the values for:
+* Camera Matrix
+* Distortion Coefficients
 
 In this demonstration the calibration will be performed with the OpenCV test images and the User captured checkerboard images.
 
-('/usr/local/share/opencv4/samples/data/left*.jpg')
-Camera matrix:
-[[532.83344642   0.         342.13424015]
- [  0.         532.92467077 234.49668472]
- [  0.           0.           1.        ]]
+('../opencv4/samples/data/left*.jpg')  
+Camera matrix:  
+```math
+\begin{bmatrix}
+532.83344642 &  0. & 342.13424015 \\
+0. & 532.92467077 & 234.49668472 \\
+0. & 0. & 1.  
+\end{matrix}
+```
 
 Distortion coefficients:
 [[-2.79227440e-01  2.01014057e-02  1.24029723e-03  8.09936430e-06
