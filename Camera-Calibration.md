@@ -17,7 +17,7 @@ The checkerboard is not included in the SDK. There are two options for the check
 The exercises described in this section were performed with a custom checkerboard drafted using Inkscape and then printed on a large format printer at a service bureau.  
 ### Parameter calculations  
 There are two methods to calculate the camera parameters:
-* [Zephyr 3D](https://www.3dflow.net/zephyr-doc/en/CameraCalibrationManager.html) - a Windows only that has a FREE (_mercifully_) option for camera calibration
+* [Zephyr 3D](https://www.3dflow.net/zephyr-doc/en/CameraCalibrationManager.html) - a Windows only solution that has a FREE (_mercifully_) option for camera calibration
 * [OpenCV](https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html) - Python and C++ source code for custom calculations
 
 The captured images must be transferred from the Robot Controller Hub to the platform where the calibration calculations will be performed.
