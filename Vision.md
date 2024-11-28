@@ -30,7 +30,7 @@ The ad-hoc classification of the OpModes in the TeamCode folders are:
   * AprilTagLocalization
   * AprilTagMultiPortal
   * AprilTagOptimizeExposure
-  * HelloAprilTag
+  * [HelloAprilTag](https://github.com/baqwas/FtcRobotController/wiki/HelloAprilTag)
   * UtilityCameraFrameCapture
 * HuskyLens
   * HelloHuskyLens
