@@ -1,5 +1,30 @@
-# MOKOSE UC40M Camera  
-This [camera](https://www.mokose.com/products/mokose-4k-ultra-hd-webcam-live-streaming-usb-manual-focus-for-desktop-and-laptop-uvc-free-drive-video-calling-computer-camera-built-in-microphone) fits neatly into the goBILDA U-channels. By mounting it in this manner, the camera does not suffer from yaw movements ensuing from inadvertent physical collision with other field objects. Naturally, by not being aligned to the center line of the robot, one has to apply displacement factors in X and Y coordinate values when using tracking. The standard camera, Sony imx274 CMOS image sensor, has a 2.5 mm lens with a 94° field of view.
+There are three phases in camera calibration:
+* acquisition of test images
+* computation of camera parameters
+* validation of calibration coefficients  
+# Acquisition of test images
+Two cameras were used for this exercise:  
+* MOKOSE UC40M
+* Tello EDU - not for use in FTC projects
+## MOKOSE UC40M Camera  
+This [camera](https://www.mokose.com/products/mokose-4k-ultra-hd-webcam-live-streaming-usb-manual-focus-for-desktop-and-laptop-uvc-free-drive-video-calling-computer-camera-built-in-microphone) fits neatly into the goBILDA U-channels. By mounting it in this manner, the camera does not suffer from yaw movements ensuing from inadvertent physical collision with other field objects. Naturally, by not being aligned to the center line of the robot, one has to apply displacement factors in X and Y coordinate values when using tracking. The standard camera, Sony imx274 CMOS image sensor, has a 2.5 mm lens with a 94° field of view.  
+## UtilityCameraFrameCapture
+UtilityCameraFrameCapture is a sample OpMode in the FTC RobotController SDK. A base resolution of 64x480 pixels is set to capture a representative set of checkerboard images. 
+### Checkerboard
+The checkerboard is not included in the SDK. There are two options for the checkerboard:
+* Buy a commercial version
+* Design and print your own  
+The exercises described in this section were performed with a custom checkerboard drafted using Inkscape and then printed on a large format printer at a service bureau.  
+### Parameter calculations  
+There are two methods to calculate the camera parameters:
+* Zephyr 3D - a Windows only that has a FREE (_mercifully_) option for camera calibration
+* OpenCV - Python and C++ source code for custom calculations
+
+The captured images must be transferred from the Robot Controller Hub to the platform where the calibration calculations will be performed.
+
+# Validation of calibration coefficients
+
+
 
 # Tello EDU Drone  
 The checkerboard images are at "../test/calibrate/checkerboard*.jpg"  
