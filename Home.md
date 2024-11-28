@@ -2,7 +2,7 @@
 
 This repository is a fork. As my favorite philosopher, Yogi Berra, said, "When you come to a fork in the road, take the fork."
 
-Some notes for myself:
+Some notes for self-study:
 
 * [Android Debug Bridge](https://github.com/baqwas/FtcRobotController/wiki/Android-Debug-Bridge)
 * [scrcpy](https://github.com/baqwas/FtcRobotController/wiki/scrcpy)  
