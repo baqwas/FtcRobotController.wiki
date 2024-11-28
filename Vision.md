@@ -23,7 +23,8 @@ By accurately determining the pose of an AprilTag, robots can:
 
 Understanding and leveraging AprilTag pose data is very important in building robots that can rely on autonomous movements.
 
-
+## Grouping  
+The ad-hoc classification of the OpModes in the TeamCode folders are:  
 * AprilTag
   * AprilTagEasy
   * AprilTagLocalization
