@@ -1,7 +1,7 @@
 # References
 [Reference](https://developer.android.com/tools/adb)  
 
-The following topics are covered in this page:  
+The following topics are covered on this page:  
 * Connect to REV Robotics Control Hub  
 * List Attached Devices  
 * Install FTC Software  
