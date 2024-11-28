@@ -46,10 +46,9 @@ Distortion coefficients:
 -0.01681383 & 0.25496177 & 0.00746352 & 0.0037108 & -0.48108319
 \end{bmatrix}
 ```
-We will use OpenCV examples to calibrate the camera. The basic principles for the calibration are outlined at the following page. This tutorial will skip the discussion on the underlying principles since you can do a better reading it than I can in explaining it. We need to determine two sets of calibration parameters:
-
-    • The distortion coefficients and
-    • The camera matrix
+We will use OpenCV examples to calibrate the camera. The basic principles for the calibration are outlined at the following page. This tutorial will skip the discussion on the underlying principles since you can do a better reading it than I can in explaining it. We need to determine two sets of calibration parameters:  
+* The distortion coefficients and
+* The camera matrix
 
 The first step in calibrating the camera to derive the parameters is to prepare a test pattern. The most popular test pattern is the checkerboard grid of black and white squares. The calculations locate the inner squares of the grid and, as you will see in this video later, identify the corners of the inner squares with colored dots and lines.
 
@@ -87,22 +86,32 @@ Camera matrix:
 532.83344642 &  0. & 342.13424015 \\
 0. & 532.92467077 & 234.49668472 \\
 0. & 0. & 1.  
-\end{matrix}
+\end{bmatrix}
 ```
-
-Distortion coefficients:
-[[-2.79227440e-01  2.01014057e-02  1.24029723e-03  8.09936430e-06
-   1.53640938e-01]]
-
-
-Corners
-[[[497.8023   374.59332 ]]
-
- [[449.85168  357.67264 ]]
-
-ravel()
-[497.8023  374.59332]
-corner
-(497.8023, 374.59332)
-tuple
+Distortion coefficients:  
+```math
+\begin{bmatrix}
+-2.79227440e-01 & 2.01014057e-02 & 1.24029723e-03 & 8.09936430e-06 & 1.53640938e-01
+\end{bmatrix}
+```
+Corners:  
+```math
+\begin{bmatrix}
+497.8023 & 374.59332 \\
+449.85168 & 357.67264 \\
+\end{bmatrix}
+```
+ravel()  
+```math
+\begin{bmatrix}
+497.8023 & 374.59332
+\end{bmatrix}
+```
+corner  
+```math
+\begin{bmatrix}
+497.8023 & 374.59332
+\end{bmatrix}
+```
+tuple  
 (355.2495, 323.1341)
