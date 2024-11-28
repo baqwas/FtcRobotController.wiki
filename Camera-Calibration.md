@@ -4,10 +4,7 @@ This [camera](https://www.mokose.com/products/mokose-4k-ultra-hd-webcam-live-str
 # Tello EDU Drone  
 The checkerboard images are at "../test/calibrate/checkerboard*.jpg"
 Camera matrix:
-
-  1 & 2 & 3 \\
-  4 & 5 & 6 \\
-  7 & 8 & 9 
+```math
 $$
 \begin{bmatrix}
 1.97198143e+03 & 0.00000000e+00 & 1.94128276e+03 \\
@@ -15,6 +12,8 @@ $$
 0.00000000e+00 & 0.00000000e+00 & 1.00000000e+00 \\
 \end{bmatrix}
 $$
+```
+
 Distortion coefficients:
 [[ 0.00881153  0.12084277  0.00244684  0.00364294 -0.3075649 ]]
 
