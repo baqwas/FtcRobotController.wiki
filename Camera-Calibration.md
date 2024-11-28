@@ -2,16 +2,14 @@
 This [camera](https://www.mokose.com/products/mokose-4k-ultra-hd-webcam-live-streaming-usb-manual-focus-for-desktop-and-laptop-uvc-free-drive-video-calling-computer-camera-built-in-microphone) fits neatly into the goBILDA U-channels. By mounting it in this manner, the camera does not suffer from yaw movements ensuing from inadvertent physical collision with other field objects. Naturally, by not being aligned to the center line of the robot, one has to apply displacement factors in X and Y coordinate values when using tracking. The standard camera, Sony imx274 CMOS image sensor, has a 2.5 mm lens with a 94° field of view.
 
 # Tello EDU Drone  
-The checkerboard images are at "../test/calibrate/checkerboard*.jpg"
+The checkerboard images are at "../test/calibrate/checkerboard*.jpg"  
 Camera matrix:
 ```math
-$$
 \begin{bmatrix}
 1.97198143e+03 & 0.00000000e+00 & 1.94128276e+03 \\
 0.00000000e+00 & 1.96737915e+03 & 1.01721734e+03 \\
-0.00000000e+00 & 0.00000000e+00 & 1.00000000e+00 \\
+0.00000000e+00 & 0.00000000e+00 & 1.00000000e+00 
 \end{bmatrix}
-$$
 ```
 
 Distortion coefficients:
