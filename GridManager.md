@@ -4,10 +4,10 @@ This program manages a 2D boolean grid representing the FTC field. The grid trac
 * **Grid Dimensions**: The grid's size is configurable upon initialization. The dimensions (rows and columns) should correspond to a logical partitioning of the FTC field. 
 * **Obstacle Representation**: Each cell in the grid holds a boolean value: true indicates an obstacle is present, while false indicates the cell is clear. 
 * **Core Functionality**: The program provides methods to: 
- * _Add an obstacle_: Mark a specific grid cell as occupied. 
- * _Remove an obstacle_: Mark a specific grid cell as clear. 
- * _Clear the entire grid_: Reset all cells to a clear state. 
- * _Check for obstacles_: Determine if a given cell is an obstacle. 
+    * _Add an obstacle_: Mark a specific grid cell as occupied. 
+    * _Remove an obstacle_: Mark a specific grid cell as clear. 
+    * _Clear the entire grid_: Reset all cells to a clear state. 
+    * _Check for obstacles_: Determine if a given cell is an obstacle. 
 * **Input**: The program receives (row, col) integer coordinates to interact with the grid. 
 * **Output**: The program's output is limited to boolean values indicating the presence of an obstacle. 
 ## User Interface Instructions 
