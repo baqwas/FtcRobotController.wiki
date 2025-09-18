@@ -13,7 +13,7 @@ Some OpModes for training:
 * Concept
 * Control
 * hello
-* Holonomic
+* [Holonomic](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)
 * IMU
 * Robot
 * Sensor
