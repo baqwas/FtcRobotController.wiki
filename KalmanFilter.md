@@ -107,16 +107,19 @@ $$
 $$ 
 P_{k} 
 $$ 
+
 : The a priori estimate covariance matrix at time k. 
 
 $$ 
 z_{k} 
 $$ 
+
 : The measurement vector at time k. 
 
 $$ 
 F 
 $$ 
+
 : The state transition model matrix. 
 
 $$ 
@@ -126,30 +129,37 @@ B $$
 $$ 
 Q 
 $$ 
+
 : The process noise covariance matrix. 
 
 $$ 
 H 
 $$ 
+
 : The observation model matrix. 
 
 $$ 
 R 
 $$ 
+
 : The measurement noise covariance matrix. 
 
 $$ 
 S_{k} 
 $$ 
+
 : The innovation covariance matrix. 
+
 $$ 
 K_{k} 
 $$ 
+
 : The Kalman gain matrix. 
 
 $$ 
 I 
 $$ 
+
 : The identity matrix. 
 
 <[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)>
