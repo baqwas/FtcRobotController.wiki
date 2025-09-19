@@ -55,4 +55,18 @@ The driver station's telemetry will provide status messages:
   * "Mode: Select Start": Shown when the robot is ready to start. 
   * "Calibration status": Provides the status of the IMU calibration. 
   * "Mode: running": Shown after the OpMode has started. 
-<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)]
+
+## Test Results 
+| Test Case #  | Description | Gamepad | Inputs | Expected Result | Actual Result | Pass/Fail |	Notes |
+|---|---|---|---|---|---|---|---|
+| 1.1 | Forward | Left Stick Y-axis: -1.0 | Robot moves straight forward |
+| 1.2 | Backward | Left Stick Y-axis: +1.0 | Robot moves straight backward |
+| 1.3 | Strafe Right | Left Stick X-axis: -1.0  | Robot moves straight right |
+| 1.4 | Strafe Left  | Left Stick X-axis: +1.0  | Robot moves straight left |
+| 2.1 | Rotate clockwise | Right Stick X-axis: +1.0 | Robot rotates clockwise in place |
+| 2.2 | Rotate counter-clockwise | Right Stick X-axis: -1.0 | Robot rotates counter-clockwise in place |
+| 3.1 | Rotational stability (forward) | Left Stick Y-axis: -0.5 Right Stick X-axis: 0.0 | Robot moves forward without veering left or right |
+| 3.2 | Rotational stability (strafe) | Left Stick Y-axis: +0.5 Right Stick X-axis: 0.0 | Robot moves sideways without rotating |
+| 4.1 | IMU Drift Check | No inputs (joysticks centered) | Robot remains stationary; IMU angle should be stable | 
+
+<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)] 
