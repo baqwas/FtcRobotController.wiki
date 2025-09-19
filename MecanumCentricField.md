@@ -69,4 +69,4 @@ The driver station's telemetry will provide status messages:
 | 3.2 | Rotational stability (strafe) | Left Stick Y-axis: +0.5 Right Stick X-axis: 0.0 | Robot moves sideways without rotating |
 | 4.1 | IMU Drift Check | No inputs (joysticks centered) | Robot remains stationary; IMU angle should be stable | 
 
-<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)] 
+<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> 
