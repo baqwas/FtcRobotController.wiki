@@ -56,31 +56,41 @@ $$
     Kk​=Pk​HTSk−1​
 
 * Updated State Estimate: 
-$$\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k (\mathbf{z}_k - \mathbf{H}_k \hat{\mathbf{x}}_{k|k-1})$$ 
+$$ 
+\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k (\mathbf{z}_k - \mathbf{H}_k \hat{\mathbf{x}}_{k|k-1}) 
+$$ 
 
 * Updated Estimate Covariance: 
-$$\mathbf{P}_{k|k} = (\mathbf{I} - \mathbf{K}_k \mathbf{H}_k) \mathbf{P}_{k|k-1}$$ 
+$$ 
+\mathbf{P}_{k|k} = (\mathbf{I} - \mathbf{K}_k \mathbf{H}_k) \mathbf{P}_{k|k-1} 
+$$ 
 
 Kalman gain: 
-$$\mathbf{K}_k = \mathbf{P}_{k|k-1} \mathbf{H}_k^T (\mathbf{H}_k \mathbf{P}_{k|k-1} \mathbf{H}_k^T + \mathbf{R}_k)^{-1}$$
+$$ 
+\mathbf{K}_k = \mathbf{P}_{k|k-1} \mathbf{H}_k^T (\mathbf{H}_k \mathbf{P}_{k|k-1} \mathbf{H}_k^T + \mathbf{R}_k)^{-1} 
+$$ 
 
 Updated state estimate: 
-$$\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k (\mathbf{z}_k - \mathbf{H}_k \hat{\mathbf{x}}_{k|k-1})$$
+$$ 
+\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k (\mathbf{z}_k - \mathbf{H}_k \hat{\mathbf{x}}_{k|k-1}) 
+$$ 
 
 Updated error covariance: 
-$$\mathbf{P}_{k|k} = (\mathbf{I} - \mathbf{K}_k \mathbf{H}_k) \mathbf{P}_{k|k-1}$$ 
+$$ 
+\mathbf{P}_{k|k} = (\mathbf{I} - \mathbf{K}_k \mathbf{H}_k) \mathbf{P}_{k|k-1} 
+$$ 
 
 ### Glossary of Variables 
 
-$ \hat{x}_{k} $: The estimated state vector at time k. 
-$ u_{k} $: The control input vector at time k. 
-$ P_{k} $: The a priori estimate covariance matrix at time k. 
-$ z_{k} $: The measurement vector at time k. 
-$ F $: The state transition model matrix. 
-$ B $: The control input model matrix. 
-$ Q $: The process noise covariance matrix. 
-$ H $: The observation model matrix. 
-$ R $: The measurement noise covariance matrix. 
-$ S_{k} $: The innovation covariance matrix. 
-$ K_{k} $: The Kalman gain matrix. 
-$ I $: The identity matrix. 
+$$ \hat{x}_{k} $$: The estimated state vector at time k. 
+$$ u_{k} $$: The control input vector at time k. 
+$$ P_{k} $$: The a priori estimate covariance matrix at time k. 
+$$ z_{k} $$: The measurement vector at time k. 
+$$ F $$: The state transition model matrix. 
+$$ B $$: The control input model matrix. 
+$$ Q $$: The process noise covariance matrix. 
+$$ H $$: The observation model matrix. 
+$$ R $$: The measurement noise covariance matrix. 
+$$ S_{k} $$: The innovation covariance matrix. 
+$$ K_{k} $$: The Kalman gain matrix. 
+$$ I $$: The identity matrix. 
