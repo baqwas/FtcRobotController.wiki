@@ -92,9 +92,17 @@ $$
 
 ### Glossary of Variables 
 
-$ \hat{x}_{k} $: The estimated state vector at time k. 
+$$ 
+\hat{x}_{k} 
+$$ 
 
-$ u_{k} $: The control input vector at time k. 
+: The estimated state vector at time k. 
+
+$$ 
+u_{k} 
+$$ 
+
+: The control input vector at time k. 
 
 $$ P_{k} $$: The a priori estimate covariance matrix at time k. 
 $$ z_{k} $$: The measurement vector at time k. 
