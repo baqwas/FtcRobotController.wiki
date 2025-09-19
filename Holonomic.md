@@ -1,5 +1,5 @@
 * [GridManager](https://github.com/baqwas/FtcRobotController/wiki/GridManager)
-* KalmanFilter
+* [KalmanFilter](https://github.com/baqwas/FtcRobotController/wiki/KalmanFilter)
 * MecanumCentricField
 * MecanumCentricRobot
 * MecanumDrive
