@@ -22,19 +22,20 @@ the following Kalman equations are used for the predict and update steps.
 These equations project the state and its uncertainty forward in time. 
 
     Predicted State Estimate: 
-$$
-    x^k​=Fx^k−1​+Buk​
-$$
+$$\hat{\mathbf{x}}_{k|k-1} = \mathbf{F}_k \hat{\mathbf{x}}_{k-1|k-1} + \mathbf{B}_k \mathbf{u}_k$$ 
 
     Predicted Estimate Covariance: 
-$$
-    Pk​=FPk−1​FT+Q
-$$
+$$\mathbf{P}_{k|k-1} = \mathbf{F}_k \mathbf{P}_{k-1|k-1} \mathbf{F}_k^T + \mathbf{Q}_k$$ 
 
 ## Update Equations
 
-These equations correct the predicted estimates using new measurements.
+These equations correct the predicted estimates using new measurements. 
 
+Kalman Gain 
+$$\mathbf{K}_k = \mathbf{P}_{k|k-1} \mathbf{H}_k^T (\mathbf{H}_k \mathbf{P}_{k|k-1} \mathbf{H}_k^T + \mathbf{R}_k)^{-1}$$ 
+
+Updated 
+$$\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k (\mathbf{z}_k - \mathbf{H}_k \hat{\mathbf{x}}_{k|k-1})$$ 
     Innovation (Residual):
 $$
     y~​k​=zk​−Hx^k​
@@ -45,13 +46,12 @@ $$
     Kalman Gain:
     Kk​=Pk​HTSk−1​
 
-    Updated State Estimate:
-    x^k′​=x^k​+Kk​y~​k​
+    Updated State Estimate: 
+$$\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k (\mathbf{z}_k - \mathbf{H}_k \hat{\mathbf{x}}_{k|k-1})$$ 
+    Updated Estimate Covariance: 
+$$\mathbf{P}_{k|k} = (\mathbf{I} - \mathbf{K}_k \mathbf{H}_k) \mathbf{P}_{k|k-1}$$ 
 
-    Updated Estimate Covariance:
-    Pk′​=(I−Kk​H)Pk​
-
-Glossary of Variables
+### Glossary of Variables
 
     $ \hat{x}_{k} $: The estimated state vector at time k.
 
