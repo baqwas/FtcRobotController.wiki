@@ -39,7 +39,7 @@ public enum RobotState {
     SCORE_ARTIFACT,
     MOVE_TO_PAUSE,
     DONE
-`}
+}
 ```
 
 The runOpMode() method will contain a while loop that continuously checks the current state and executes the corresponding code.
@@ -47,7 +47,7 @@ The runOpMode() method will contain a while loop that continuously checks the cu
 #### Code Snippet 
 
 ```
-@Autonomous(name="DECODE Autonomous", group="Robot")
+@Autonomous(name="Preview Event", group="Test", preload="DecodeTeleOp")
 public class DecodeAuto extends LinearOpMode {
 ...
     @Override
@@ -89,4 +89,119 @@ public class DecodeAuto extends LinearOpMode {
 ```
 
 ### TeleOp 
+While state machines are most commonly associated with autonomous programming, they are also incredibly useful for a well-structured and reliable TeleOp program. In TeleOp, a state machine can: 
+* **Automate** complex actions: Instead of a driver having to manually control multiple motors and servos for a single task (e.g., scoring an artifact), a state machine can handle the sequence of movements with a single button press. 
+* **Prevent** "_race conditions_": It ensures that the robot completes one action before attempting the next. For example, the robot won't try to close a claw before an arm is in the correct position. 
+* **Simplify** driver control: By abstracting complex actions into states, the driver can focus on high-level strategy and movement, rather than the minutiae of controlling each mechanism. 
+* **Enable** multitasking: While a LinearOpMode is single-threaded, a state machine can give the impression of multitasking by rapidly switching between checking the state of different systems. 
 
+A TeleOp state machine could be used for tasks like: 
+* **Artifact Scoring**: Automating the entire sequence of raising an arm, extending a scoring mechanism, and releasing the artifact. 
+* **Classifier Management**: Triggering the process of opening the gate to clear the classifier once a certain condition is met (e.g., after scoring a set number of artifacts). 
+* **Endgame Maneuvers**: Managing the sequence of movements required to extend or reconfigure the robot for the endgame challenge. 
+### TeleOp State Machine Example: Automated Scoring 
+This example illustrates a state machine for an automated scoring sequence, triggered by a single button press. The driver will still control the drivetrain with the joysticks. 
+We will use a separate class to manage the state machine for a specific subsystem (in this case, the intake and outtake), keeping the main OpMode code clean. 
+### Define the States 
+We'll define the states for the scoring mechanism as an _enum_. 
+
+```
+// A simple enum to represent the states of our scoring mechanism
+public enum ScoringState {
+    IDLE,
+    INTAKE_ARTIFACT,
+    RELEASE_ARTIFACT,
+    RELEASE_GATE,
+    RAISE_CHASSIS,
+    DONE
+}
+```
+### Implement the State Machine Class 
+Create a class to encapsulate the state machine logic for the scoring mechanism. This makes the code modular and reusable. 
+```
+public class ScoringStateMachine { 
+...
+    public ScoringStateMachine(DcMotorEx arm, DcMotorEx slide, Servo claw) {
+...
+    }
+    
+    // Method to trigger the sequence
+    public void startScoring() {
+...
+    }
+
+    // The main update method to be called in the OpMode loop
+    public void update() {
+        switch (currentState) {
+            case IDLE:
+                // Do nothing, wait for a trigger
+                break;
+            case RAISE_ARM:
+...
+                break;
+            case INTAKE_ARTIFACT:
+...
+                break;
+            case RELEASE_ARTIFACT:
+...
+                break;
+            case RELEASE_GATE:
+...
+                break;
+            case RAISE_CHASSIS:
+...
+                break;
+            case DONE:
+...
+                break;
+        }
+    }
+    public ScoringState getCurrentState() {
+        return currentState;
+    }
+}
+```
+### Integrate into the main TeleOp OpMode 
+Now, the main TeleOp program can be simple and readable. It will handle the primary drive train and use the state machine to manage the scoring mechanism. 
+```
+@TeleOp(name="Preview Event", group="Test")
+public class DecodeTeleOp extends LinearOpMode {
+...
+    @Override
+    public void runOpMode() {     
+...
+        // Initialize the state machine with hardware
+        scoringMachine = new ScoringStateMachine(...);
+        // Wait for the game to start
+        waitForStart();
+        while (opModeIsActive()) {
+            
+            // **Driver Control Logic (Not part of the state machine)**
+            double drive = -gamepad1.left_stick_y;
+            double turn  = gamepad1.right_stick_x;
+            leftDrive.setPower(drive + turn);
+            rightDrive.setPower(drive - turn);
+            
+            // **State Machine Trigger Logic**
+            // Trigger the scoring sequence with a button press
+            if (gamepad2.a) {
+                scoringMachine.startScoring();
+            }
+            
+            // **Manual Control Override**
+            // If the state machine is idle, allow manual control
+            if (scoringMachine.getCurrentState() == ScoringState.IDLE) {
+...
+                // Manual slide control
+                // (additional logic here)
+            }
+            // **Run the State Machine**
+            // This single line of code handles the entire scoring sequence
+            scoringMachine.update();
+            // Telemetry to track the state
+            telemetry.addData("Current Scoring State", scoringMachine.getCurrentState());
+            telemetry.update();
+        }
+    }
+}
+```
