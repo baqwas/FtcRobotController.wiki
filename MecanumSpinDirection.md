@@ -29,4 +29,4 @@ This `OpMode` is a specialized **TeleOp** program designed for testing and does 
 * The program will stop after a 60-second delay or when you press the **STOP** button on the Driver Hub.
 * Any data logged during the run will be saved to a `.csv` file on the Robot Controller.
 
-<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home]()>
+<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
