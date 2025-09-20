@@ -26,4 +26,4 @@ This is an **autonomous** `OpMode`, so there is no user control during its execu
 * Once the robot has completed all stages of its path, the `telemetry` will update to "Path complete! OpMode finished."
 * The `OpMode` will stop automatically at the end of the autonomous period, or you can press the **STOP** button on the Driver Station at any time to halt the program.
 
-<[prev]()> <[home]()>
+<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home]()>
