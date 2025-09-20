@@ -18,20 +18,20 @@ This is a completely **autonomous** `OpMode` with no user control after initiati
 1.  On the **Driver Hub**, select the **Autonomous** tab.
 2.  Choose the `Mecanum: Dynamic Path Following` `OpMode`.
 3.  Press **INIT** to initialize all hardware, including the motors, odometry encoders, and the webcam.
-4.  Confirm that the `telemetry` on the Driver Hub displays "Hardware Initialized. Waiting for start."
+4.  Confirm that the `telemetry` on the Driver Hub displays "_Hardware Initialized. Waiting for start._"
 5.  Wait for the match to start and the autonomous period to begin.
 6.  Press the **START** button to begin the program.
 
 #### During Execution
 * The robot will begin moving and will adjust its path dynamically as it detects obstacles.
 * You can monitor the robot's progress and the program's state via the `telemetry` display, which provides real-time updates on:
-    * The program's status (e.g., "Detecting obstacles...", "Finding new path...")
+    * The program's status (e.g., "_Detecting obstacles..._", "_Finding new path..._")
     * The number of obstacles detected by the vision system.
     * The next waypoint the robot is driving toward.
 * No user input is required or accepted during this phase.
 
 #### Post-OpMode
-* The robot will stop automatically once it has reached its target destination. The `telemetry` will display "Path complete! OpMode finished."
+* The robot will stop automatically once it has reached its target destination. The `telemetry` will display "_Path complete! OpMode finished._"
 * The program will also stop if it cannot find a valid path to the destination, and it will log an error message.
 * You can press the **STOP** button on the Driver Hub at any time to end the program.
 * The collected telemetry data will be saved to a file on the Robot Controller for later review.
