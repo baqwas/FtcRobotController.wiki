@@ -25,4 +25,4 @@
 * TestDriveStrafe
 * Waypoing
 
-<[prev]()>
+<[prev](https://github.com/baqwas/FtcRobotController/wiki)>
