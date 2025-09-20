@@ -26,4 +26,4 @@ This is a **TeleOp** `OpMode`, but it is intended for testing purposes and does 
 #### Post-OpMode
 * The program will run indefinitely until the user presses the **STOP** button on the Driver Hub.
 
-<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home]()>
+<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
