@@ -1,6 +1,6 @@
 # Welcome to the FtcRobotController wiki!
 
-This repository is a fork. As my favorite philosopher, Yogi Berra, said, "When you come to a fork in the road, take the fork."
+This repository is a fork. As my favorite philosopher, Yogi Berra, said, "_When you come to a fork in the road, take the fork._"
 
 Some notes for self-study:
 
@@ -19,3 +19,29 @@ Some OpModes for training:
 * Sensor
 * Utility
 * Vision
+
+## State Machine 
+### Autonomous 
+Using a state machine in a LinearOpMode is a common and robust approach for creating autonomous programs in the FIRST Tech Challenge. It allows you to break down a complex sequence of actions into discrete, manageable steps, and prevents the program from getting "stuck" waiting for a single action to complete. 
+
+#### Core Concepts 
+* **States**: Each state represents a specific action or a set of actions the robot needs to perform, such as "drive to a position," "deposit an artifact," or "turn to face a target." 
+* **Transitions**: A transition is the change from one state to the next. This typically happens when a specific condition is met, such as a motor reaching its target position, a timer expiring, or a sensor detecting an object. 
+* **LinearOpMode**: The runOpMode() method in a LinearOpMode provides a single, sequential thread of execution, making it ideal for implementing a state machine. The while (opModeIsActive()) loop is where the state machine logic is continuously checked and executed. 
+#### Autonomous State Machine Example 
+A basic autonomous routine might involve scoring ARTIFACTs and then parking. A state machine can handle this efficiently. The following example outlines a possible state machine implementation. 
+We will use an enum to define the different states. This makes the code more readable and less prone to errors. 
+
+```
+public enum RobotState {
+    START,
+    MOVE_TO_GOAL,
+    SCORE_ARTIFACT,
+    MOVE_TO_PAUSE,
+    DONE
+`}
+```
+
+
+### TeleOp 
+
