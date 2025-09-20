@@ -8,18 +8,18 @@ The program is pre-programmed with a specific path consisting of a sequence of t
 
 ### User Interface Instructions
 
-This is an **autonomous** `OpMode`, so there is no user control during its execution. The user interacts with the program through the `Driver Station` before and after it runs.
+This is an **autonomous** `OpMode`, so there is no user control during its execution. The user interacts with the program through the `Driver Hub` before and after it runs.
 
 #### Pre-OpMode
-1.  On the **Driver Station**, navigate to the **Autonomous** tab.
+1.  On the **Driver Hub**, navigate to the **Autonomous** tab.
 2.  Select the `Mecanum Odometry` `OpMode` from the list.
 3.  Press the **INIT** button to initialize the robot's hardware.
-4.  Confirm the `telemetry` on the Driver Station shows "Hardware Initialized. Waiting for start."
+4.  Confirm the `telemetry` on the Driver Station shows "_Hardware Initialized. Waiting for start._"
 5.  When the match begins, press the **START** button to begin the program's execution.
 
 #### During Execution
 * The robot will execute its pre-defined path autonomously.
-* You can monitor the robot's progress by observing the `telemetry` on the Driver Station, which will continuously display the robot's **current position (X, Y)** and **heading** along with the **target position** for the current stage of the path.
+* You can monitor the robot's progress by observing the `telemetry` on the Driver Hub, which will continuously display the robot's **current position (X, Y)** and **heading** along with the **target position** for the current stage of the path.
 * Since this is an autonomous program, the user does not provide any input during this phase.
 
 #### Post-OpMode
