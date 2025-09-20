@@ -54,7 +54,6 @@ public class DecodeAuto extends LinearOpMode {
     public void runOpMode() {
 ...
         waitForStart();
-        
         // Loop while the OpMode is active and not stopped
         while (opModeIsActive() && !isStopRequested()) {
 ...
@@ -62,21 +61,15 @@ public class DecodeAuto extends LinearOpMode {
                 case START:
 ...
                     break;
+                case MOVE_TO_GOAL:
 ...
                     break;
-
                 case SCORE_ARTIFACT:
 ...
                     break;
-                
-                case MOVE_TO_BASE:
-...
-                    break;
-                
                 case PARK_AT_PAUSE:
 ...
                     break;
-                    
                 case DONE:
 ...
                     break;
