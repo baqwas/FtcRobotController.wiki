@@ -29,4 +29,4 @@ This is an **autonomous** `OpMode`, so there is no user control during the runti
 * When the robot has successfully reached its destination, the `telemetry` will update to "_Path complete! OpMode finished._"
 * The `OpMode` will stop automatically at the end of the autonomous period, or you can press the **STOP** button on the Driver Station at any time to halt the program.
 
-<[prev]()> <[home]()>
+<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home]()>
