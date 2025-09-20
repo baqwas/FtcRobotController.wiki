@@ -36,4 +36,4 @@ This is a completely **autonomous** `OpMode` with no user control after initiati
 * You can press the **STOP** button on the Driver Hub at any time to end the program.
 * The collected telemetry data will be saved to a file on the Robot Controller for later review.
 
-<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home]()>
+<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
