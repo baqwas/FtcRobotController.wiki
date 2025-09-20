@@ -42,6 +42,58 @@ public enum RobotState {
 `}
 ```
 
+The runOpMode() method will contain a while loop that continuously checks the current state and executes the corresponding code.
+
+#### Code Snippet 
+
+```
+@Autonomous(name="DECODE Autonomous", group="Robot")
+public class DecodeAuto extends LinearOpMode {
+...
+    @Override
+    public void runOpMode() {
+...
+        waitForStart();
+        
+        // Loop while the OpMode is active and not stopped
+        while (opModeIsActive() && !isStopRequested()) {
+...
+            switch (currentState) {
+                case START:
+...
+                    break;
+...
+                    break;
+
+                case SCORE_ARTIFACT:
+...
+                    break;
+                
+                case MOVE_TO_BASE:
+...
+                    break;
+                
+                case PARK_AT_PAUSE:
+...
+                    break;
+                    
+                case DONE:
+...
+                    break;
+            }
+        }
+    }
+    
+    /**
+     * A helper method to drive to a position. 
+     * This is a simplified example and would need PID control for accuracy.
+     */
+    private boolean driveToPosition(int distanceInches) {
+...
+        return !leftDrive.isBusy() && !rightDrive.isBusy(); 
+    }
+}
+```
 
 ### TeleOp 
 
