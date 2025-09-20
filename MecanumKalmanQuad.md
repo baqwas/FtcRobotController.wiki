@@ -17,3 +17,5 @@ Since this is an autonomous program, the user does not provide any input during 
 ### Post-OpMode 
 When the robot has successfully reached all waypoints in the path, the telemetry will update to "Path complete! OpMode finished." 
 The OpMode will stop automatically at the end of the autonomous period, or you can press the STOP button on the Driver Station at any time to halt the program. 
+
+<[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
