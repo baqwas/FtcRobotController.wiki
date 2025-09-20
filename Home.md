@@ -207,7 +207,7 @@ public class DecodeTeleOp extends LinearOpMode {
 ```
 ### Key Takeaways 
 * The `runOpMode()` loop is the core of your TeleOp program and should execute as fast as possible. 
-* The state machine's `update()`` method is called on every loop, allowing it to continuously check its conditions and progress through its states without blocking the rest of the code (like the drivetrain control). 
+* The state machine's `update()` method is called on every loop, allowing it to continuously check its conditions and progress through its states without blocking the rest of the code (like the drivetrain control). 
 
 By putting the state machine logic in a separate class, you make your main TeleOp file more readable and easier to debug. 
 You can add manual overrides to your state machine for when drivers need to take direct control, as shown in the example's `if (scoringMachine.getCurrentState() == ScoringState.IDLE)` block.
