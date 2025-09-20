@@ -13,4 +13,4 @@ The core benefit of Mecanum wheels is the ability to combine these movements sim
 * To move diagonally, simply push the left joystick to a diagonal position (e.g., up and right). 
 * To turn while driving, use both joysticks at the same time (e.g., push the left joystick up for forward movement and the right joystick to the side for turning).
 
-<[prev]()> <[home]()>
+<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home]()>
