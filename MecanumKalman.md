@@ -17,4 +17,4 @@ You can monitor the robot's progress through the telemetry display, which shows 
 When the robot has successfully reached all waypoints in the path, the telemetry will update to "Path complete! OpMode finished." 
 The OpMode will stop automatically at the end of the autonomous period, or you can press the STOP button on the Driver Station at any time to halt the program. 
 
-<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home]()>
+<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
