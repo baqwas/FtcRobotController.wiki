@@ -12,6 +12,8 @@ Some OpModes for training:
 * Basic
 * Concept
 * Control
+  * [BangBangController]() 
+  * [PIDController]() 
 * hello
 * [Holonomic](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)
 * IMU
