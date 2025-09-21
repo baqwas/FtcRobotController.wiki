@@ -33,4 +33,4 @@ This `OpMode` is primarily for demonstration and data collection, so its user in
 * To analyze the performance, retrieve the log file from the Robot Controller. The data can then be imported into a spreadsheet or data analysis tool to generate graphs and metrics about the bang-bang control's effectiveness.
 * **** This graph shows the oscillatory nature of bang-bang control, with the motor's velocity fluctuating around the target setpoint. It provides a visual representation of why more advanced controllers, like PID, might be preferred for smoother performance.
 
-<[prev]()> <[home]()>
+<[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
