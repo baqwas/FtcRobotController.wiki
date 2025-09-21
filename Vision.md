@@ -26,7 +26,7 @@ Understanding and leveraging AprilTag pose data is very important in building ro
 ## Grouping  
 The ad-hoc classification of the OpModes in the TeamCode folders are:  
 * AprilTag
-  * AprilTagEasy
+  * [AprilTagEasy](https://github.com/baqwas/FtcRobotController/wiki/AprilTagEasy) 
   * AprilTagLocalization
   * AprilTagMultiPortal
   * AprilTagOptimizeExposure
@@ -36,3 +36,5 @@ The ad-hoc classification of the OpModes in the TeamCode folders are:
   * HelloHuskyLens
 * OpenCV
   * DetectFaceTest
+
+<[prev]()> <[home]()>
