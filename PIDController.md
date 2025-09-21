@@ -36,4 +36,4 @@ For example, in an `OpMode` that uses this class for motor control, the user int
 2.  **Gamepad Controls**: The `OpMode` could map gamepad buttons to change the `PIDController`'s setpoint, enable/disable the controller, or select different operational modes. For instance, pressing a button could tell the robot to rotate to a specific angle, at which point the `PIDController` would take over.
 3.  **Code-Level Tuning**: The primary "user interface" for tuning the PID controller's performance is the `OpMode`'s source code itself. A developer would adjust the `P`, `I`, and `D` constants and then rerun the program to observe the changes in robot behavior. This iterative tuning process is a fundamental part of using a `PIDController`.
 
-<[prev]()> <[home]()>
+<[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
