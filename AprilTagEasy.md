@@ -36,4 +36,4 @@ This `OpMode` is a **teleoperated** program that provides real-time feedback on 
 #### Post-OpMode
 * To stop the program, press the **STOP** button on the Driver Station. This will also automatically close the camera stream, saving resources.
 
-<[prev]()> <[home]()>
+<[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
