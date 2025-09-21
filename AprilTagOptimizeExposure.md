@@ -5,7 +5,7 @@ This `AprilTagOptimizeExposure` `OpMode` is a **teleoperated diagnostic tool** d
 The program's key features include:
 * **Manual Camera Control**: It provides a direct interface to adjust the **exposure** (shutter speed) and **gain** (light sensitivity) of the webcam. Since this functionality is not available on a phone's built-in camera, it is strictly for use with external webcams.
 * **Optimal Tuning Method**: The recommended process is to start with a very low exposure and high gain. The user then gradually increases the exposure until AprilTags are reliably detected at the desired operational distance.
-* **Real-time Feedback**: The `telemetry` on the Driver Station provides real-time updates on the current exposure and gain values, as well as the number of AprilTags currently detected. This feedback is essential for the tuning process.
+* **Real-time Feedback**: The `telemetry` on the Driver Hub provides real-time updates on the current exposure and gain values, as well as the number of AprilTags currently detected. This feedback is essential for the tuning process.
 * **Gamepad Interface**: The program maps exposure and gain adjustments to the gamepad's bumpers and triggers, providing an intuitive way to make fine-tuned changes on the fly.
 * **Hardware Requirements**: This `OpMode` requires a **webcam** configured with the name `Webcam1`. It is designed to be used while viewing a live camera preview, which can be done on the Robot Controller's screen or via an external mirroring tool like `scrcpy` or an HDMI monitor.
 
