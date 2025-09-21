@@ -18,7 +18,7 @@ Some OpModes for training:
 * Robot
 * Sensor
 * Utility
-* Vision
+* [Vision](https://github.com/baqwas/FtcRobotController/wiki/Vision)
 
 ## State Machine 
 ### Autonomous 
@@ -211,3 +211,5 @@ public class DecodeTeleOp extends LinearOpMode {
 
 By putting the state machine logic in a separate class, you make your main TeleOp file more readable and easier to debug. 
 You can add manual overrides to your state machine for when drivers need to take direct control, as shown in the example's `if (scoringMachine.getCurrentState() == ScoringState.IDLE)` block.
+
+<[prev]()> <[home]()>
