@@ -3,9 +3,9 @@
 The `AprilTagMultiPortal` `OpMode` is a **diagnostic program** designed to demonstrate the use of **multiple cameras and vision processors simultaneously**. It is specifically configured to handle two separate webcams, each with its own `AprilTagProcessor`. The program's primary function is to initialize and run these two camera streams in parallel, allowing a team to verify that their hardware and software setup can support a multi-camera vision system.
 
 Key features of this program include:
-* **Multi-Camera Support**: The program uses `VisionPortal.makeMultiPortalView` to configure the Driver Station to display **two separate live camera streams** in a **vertical layout**. This is crucial for debugging and visualizing what each camera sees in real time.
+* **Multi-Camera Support**: The program uses `VisionPortal.makeMultiPortalView` to configure the Driver Hub to display **two separate live camera streams** in a **vertical layout**. This is crucial for debugging and visualizing what each camera sees in real time.
 * **Parallel Processing**: It initializes two distinct `AprilTagProcessor` instances, one for each `VisionPortal`. This allows both cameras to continuously detect AprilTags independently.
-* **Real-time Telemetry**: The program's main loop provides basic, real-time telemetry on the Driver Station, reporting the number of AprilTags detected by **each individual camera**. This confirms that both vision pipelines are active and working.
+* **Real-time Telemetry**: The program's main loop provides basic, real-time telemetry on the Driver Hub, reporting the number of AprilTags detected by **each individual camera**. This confirms that both vision pipelines are active and working.
 * **Hardware Requirements**: This `OpMode` requires a robot with **two separate webcams**, named "Webcam1" and "Webcam2" in the hardware configuration.
 
 ***
