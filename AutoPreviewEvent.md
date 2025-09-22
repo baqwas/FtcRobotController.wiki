@@ -31,19 +31,21 @@ The autonomous routine is managed by a state machine with the following states:
 ## User Guide: 
 ### Driver Hub Interface 
 Pre-Match Setup 
-Select OpMode: On the Driver Hub, select the AutoPreviewEvent OpMode from the list. 
-Choose Alliance: Before pressing START, the telemetry screen will display a message prompting you to choose your alliance. 
-Press X on Gamepad 1 for the Red Alliance. 
-Press B on Gamepad 1 for the Blue Alliance. 
+* Select OpMode: 
+  On the Driver Hub, select the AutoPreviewEvent OpMode from the list. 
+* Choose Alliance: 
+  Before pressing START, the telemetry screen will display a message prompting you to choose your alliance. 
+* Press X on Gamepad 1 for the Red Alliance. 
+* Press B on Gamepad 1 for the Blue Alliance. 
 The Driver Hub's telemetry will update to show your current selection. 
 During the Autonomous Period 
 Once you press START, the OpMode will begin executing. The telemetry on the Driver Hub will provide real-time feedback on the robot's status and performance. This is critical for debugging and tuning. 
 
 The telemetry will show the following information:
-* Current State: The current state of the robot's FSM (e.g., FIND_OBELISK, DRIVE_TO_GOAL). 
-* Current Location: The robot's estimated position and heading in the field's coordinate system (e.g., X=12.5, Y=24.1, Heading=90.3). 
-* Target Waypoint: The robot's current target position and heading for its navigation. 
-*Error: The difference between the robot's current location and its target (e.g., X=-0.5, Y=1.2, Heading=1.5). These values represent how far the robot is from its target. 
-* Motor Power: The calculated power values being sent to the drive motors for axial (forward/backward), lateral (strafe), and yaw (turning) movement. 
+* **Current State**: The current state of the robot's FSM (e.g., FIND_OBELISK, DRIVE_TO_GOAL). 
+* **Current Location**: The robot's estimated position and heading in the field's coordinate system (e.g., X=12.5, Y=24.1, Heading=90.3). 
+* **Target Waypoint**: The robot's current target position and heading for its navigation. 
+* **Error**: The difference between the robot's current location and its target (e.g., X=-0.5, Y=1.2, Heading=1.5). These values represent how far the robot is from its target. 
+* **Motor Power**: The calculated power values being sent to the drive motors for axial (forward/backward), lateral (strafe), and yaw (turning) movement. 
 
 <[prev]()> <[home]()>
