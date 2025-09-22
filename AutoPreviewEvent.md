@@ -48,4 +48,4 @@ The telemetry will show the following information:
 * **Error**: The difference between the robot's current location and its target (e.g., X=-0.5, Y=1.2, Heading=1.5). These values represent how far the robot is from its target. 
 * **Motor Power**: The calculated power values being sent to the drive motors for axial (forward/backward), lateral (strafe), and yaw (turning) movement. 
 
-<[prev]()> <[home]()>
+<[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
