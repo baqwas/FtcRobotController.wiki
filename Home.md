@@ -17,11 +17,11 @@ Some OpModes for training:
 * hello
 * [Holonomic](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)
 * IMU
-  * Match 
-    * Autonomous 
-      * [AutoPreviewEvent]() 
-    * TeleOp
-      * [TeleOpPreviewEvent]() 
+* Match 
+  * Autonomous 
+    * [AutoPreviewEvent]() 
+  * TeleOp
+    * [TeleOpPreviewEvent]() 
 * Robot
 * Sensor
 * Utility
