@@ -46,4 +46,4 @@ This is the main entry point for the utility's core functionality.
 
 This design makes the utility very easy to use. A developer simply needs to provide two arrays of data, and the method will return an object with the coefficients, ready for use.
 
-<[prev]()> <[home]()>
+<[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
