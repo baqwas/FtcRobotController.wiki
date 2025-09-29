@@ -20,14 +20,18 @@ The robot's position and heading are calculated based on the detected AprilTags.
 ### Proportional Control: 
 A P-controller is used to calculate the necessary motor power to correct for errors in position and heading. This allows the robot to smoothly approach its target waypoint while maintaining a desired orientation. 
 ### Finite State Machine (FSM): 
-The autonomous routine is managed by a state machine with the following states: 
-* FIND_OBELISK: The robot searches for the Obelisk AprilTag. 
-* DRIVE_TO_OBELISK: Once the tag is found, the robot navigates to a predefined distance from it. 
-* FIND_GOAL: The robot then searches for the Alliance-specific Goal tag. 
-* DRIVE_TO_GOAL: The robot navigates towards the Goal tag. 
-* LAUNCH: The robot executes a launch action (this part is a placeholder and should be implemented by the user). 
-* WAIT_FOR_LAUNCH: The robot pauses to allow the launch mechanism to complete. 
-* COMPLETE: The autonomous routine is finished. 
+The RobotState enum defines the distinct stages of the robot's autonomous routine. The robot's control flow progresses through these states sequentially, with each state representing a specific task. 
+* _SCAN_OBELISK_: The robot scans for the obelisk using AprilTags.
+* _POSITION_FOR_GOAL_: The robot drives to a predefined waypoint to get into a good position relative to the alliance goal.
+* _SCAN_GOAL_: The robot scans for the alliance's goal AprilTag to get a precise location.
+* _DRIVE_TO_GOAL_: The robot uses the detected goal's AprilTag to drive to the final launch position.
+* _LAUNCH_: The robot executes the artifact launch sequence.
+* _WAIT_FOR_LAUNCH_: The robot pauses to allow the launch sequence to complete before moving on.
+* _LEAVE_: The robot moves to a designated final waypoint after completing the main tasks.
+* _COMPLETE_: The robot has finished its entire autonomous routine and enters an idle state. 
+
+These states are organized into a sequence (`autoSequence`) that the robot follows step by step during the autonomous period. 
+
 ## User Guide: 
 ### Driver Hub Interface 
 Pre-Match Setup 
