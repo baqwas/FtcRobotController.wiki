@@ -49,3 +49,26 @@ The process workflow in this OpMode follows the standard _LinearOpMode_ lifecycl
 | `driveTowardsAprilTag(AprilTagDetection detection)` | Private Custom Helper | **Proportional Driving**: Calculates motor power adjustments based on the target AprilTag's pose data (Range, Bearing, Yaw) to drive the robot directly toward the goal. | 
 | `stopDriveMotors()` | Private Custom Helper | **Safety Control**: Sets the power of all four drive motors to `0.0` to ensure the robot stops immediately. |
 
+## Gamepad Assignments 
+Here is a summary of all the gamepad buttons and sticks used in the OpMode and their corresponding actions. The controls are split between **Gamepad 1** (Driving and Navigation) and **Gamepad 2** (Mechanisms). 
+### Gamepad 1 (Drive and Navigation) 
+
+| Button/Stick | Function/Subsystem | Action | 
+|--------------|--------------------|--------| 
+| **Left Stick Y** | Field-Centric Drive | Controls **Forward/Backward** movement (Translation) | 
+| **Left Stick X** | Field-Centric Drive | Controls **Left/Right Strafe** movement (Translation) | 
+| **Right Stick X** | Field-Centric Drive | Controls **Rotation** (Yaw) | 
+| **A Button** | Field-Centric Drive | **Resets the IMU Yaw** (robot's heading) to zero that re-aligns the field-centric drive system | 
+| **B Button** | Alliance Selection / Auto-Navigation | **Pre-Run**: Selects the **Red Alliance**. **TeleOp**: Toggles **Auto-Navigation Mode** (starts/stops the robot's automatic approach to the Alliance GOAL AprilTag) |
+| **X Button** | Alliance Selection | **Pre-Run**: Selects the **Blue Alliance** | 
+### Gamepad 2 (Mechanisms and Subsystems) 
+
+| Button/Stick | Function/Subsystem | Action | 
+| **Left Trigger (LT)** | Intake Subsystem | Controls the **Intake** motor power for collecting artifacts. (Power is proportional to trigger press) | 
+| **Right Trigger (RT)** | Intake Subsystem	| Controls the **Outtake** (reversing the intake motor) to reject artifacts. (Power is proportional to trigger press) | 
+| **X Button** | Launcher Subsystem | **Starts the Launcher Spin-Up** (sets the `DcMotorEx` to the velocity calculated for the target distance). Also used to return to the `SPINNING_UP` state from `RELOADING`. | 
+| **B Button** | Launcher Subsystem | **Fires the Artifact**. Once the launcher is spinning, this opens the `servoGate` to launch the artifact. | 
+| **Y Button** | Launcher Subsystem | **Emergency Stop/Shutdown** for the launcher, forcing it back to the `IDLE` state and setting motor velocity to zero. | 
+| **D-Pad Up** | Elevator Subsystem (Placeholder) |	**Raises the Elevator/Slides** (Sets motor power to a positive value). | 
+| **D-Pad Down** | Elevator Subsystem (Placeholder) | Lowers the Elevator/Slides (Sets motor power to a negative value). | 
+
