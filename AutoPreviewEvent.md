@@ -30,7 +30,36 @@ The RobotState enum defines the distinct stages of the robot's autonomous routin
 * _LEAVE_: The robot moves to a designated final waypoint after completing the main tasks.
 * _COMPLETE_: The robot has finished its entire autonomous routine and enters an idle state. 
 
-These states are organized into a sequence (`autoSequence`) that the robot follows step by step during the autonomous period. 
+These states are organized into a sequence (`autoSequence`) that the robot follows step by step during the autonomous period. Based on the RobotState enumeration and the runAutonomousRoutine method in the provided Java OpMode, here are the functions and operations the robot performs in each of its finite states: 
+#### SCAN_OBELISK 
+* The robot attempts to find and identify the obelisk using a set of predefined AprilTag IDs (21, 22, 23). 
+* It calls `getFirstDetectedTag()` to search for these specific tags. 
+* If an obelisk tag is found, the robot calls `driveToAprilTag()` to navigate toward it, stopping at a specified `LAUNCH_DISTANCE_INCHES`. 
+* If no obelisk is detected, the robot logs a warning and proceeds to the next state without driving. 
+* The state transition is unconditional; the robot moves to the next state regardless of whether a tag was found, preventing it from getting stuck. 
+#### POSITION_FOR_GOAL 
+* The robot retrieves a fixed `Waypoint` based on the pre-selected alliance and starting position. 
+* It then calls the `driveToWaypoint()` function to navigate to this specific `x`, `y`, and `heading` on the field. 
+* This state's purpose is to get the robot into a good general location before attempting to scan for the final goal. 
+#### SCAN_GOAL 
+* The robot scans for the specific AprilTag corresponding to its alliance's goal (`RED_GOAL_TAG_ID` or `BLUE_GOAL_TAG_ID`). 
+* It calls `getFirstDetectedTag()` with a single tag ID to find the goal. 
+* If the goal tag is found, the robot progresses to the next state. 
+* If the tag is not found, the robot logs a warning and pauses for 500 milliseconds before retrying the scan, allowing for a more robust detection loop. 
+#### DRIVE_TO_GOAL 
+* The robot attempts to get a precise location on the alliance goal AprilTag. 
+* If a detection is successful, it calls `driveToAprilTag()` to drive to a final launch position relative to the tag, stopping at `LAUNCH_DISTANCE_INCHES`. This provides highly accurate navigation. 
+* If the tag is lost during this state, the robot falls back to a fixed goal waypoint and calls `driveToWaypoint()` to get as close as possible using dead reckoning. 
+#### LAUNCH 
+* The robot executes its artifact-launching sequence. 
+* It performs a simple loop that calls a placeholder `launch()` method a set number of times (`ARTIFACTS_TO_LAUNCH`, which is 3). 
+* A LAUNCH_DELAY_MS is included to provide a pause between each launch, allowing the robot's mechanism to reset. 
+#### WAIT_FOR_LAUNCH
+* This is a simple delay state. 
+* The robot pauses for 1000 milliseconds to ensure the launching sequence is fully completed before moving on to the final actions. 
+#### LEAVE 
+* The robot drives to a final `LEAVE_WAYPOINT` on the field. 
+* This action is used to move the robot out of the way of other robots or to a safe, designated spot on the field to end the match. 
 ### Waypoints 
 The uploaded OpMode defines a series of initial Waypoints that serve as key navigational points for the robot's autonomous routine. These are structured in HashMaps based on the robot's selected alliance and starting position. 
 #### Red Alliance Waypoints 
