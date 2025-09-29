@@ -31,6 +31,43 @@ The RobotState enum defines the distinct stages of the robot's autonomous routin
 * _COMPLETE_: The robot has finished its entire autonomous routine and enters an idle state. 
 
 These states are organized into a sequence (`autoSequence`) that the robot follows step by step during the autonomous period. 
+### Waypoints 
+The uploaded OpMode defines a series of initial Waypoints that serve as key navigational points for the robot's autonomous routine. These are structured in HashMaps based on the robot's selected alliance and starting position. 
+#### Red Alliance Waypoints 
+* _redStartWaypoints_: These are waypoints for the robot's starting positions on the Red Alliance side. Each position (POS1, POS2, POS3) has a unique x, y, and heading to orient the robot correctly at the beginning of the match. 
+| Position | x | y | heading | 
+|:---------|:-------------:|------:|------:| 
+| POS1 | -36 | 36 | 45 | 
+| POS2 | -36 | 36 | 45 | 
+| POS3 | -36 | 36 | 45 | 
+
+* _redGoalWaypoints_: These are waypoints the robot will drive to before or during the process of launching artifacts at the Red Alliance goal. 
+| Position | x | y | heading | 
+|:---------|:-------------:|------:|------:| 
+| POS1 | -36 | 36 | 45 | 
+| POS2 | -36 | 36 | 45 | 
+| POS3 | -36 | 36 | 45 | 
+
+#### Blue Alliance Waypoints
+* _blueStartWaypoints_: These are the starting waypoints for the Blue Alliance side, mirroring the Red Alliance setup but with different coordinates. 
+| Position | x | y | heading | 
+|:---------|:-------------:|------:|------:| 
+| POS1 | -12 | 12 | 0 | 
+| POS2 | -36 | 36 | 45 | 
+| POS3 | -30 | 60 | 35 | 
+
+* _blueGoalWaypoints_: These are the waypoints for the Blue Alliance goal, corresponding to the three starting positions. 
+| Position | x | y | heading | 
+|:---------|:-------------:|------:|------:| 
+| POS1 | -36 | 36 | 45 | 
+| POS2 | -36 | 36 | 45 | 
+| POS3 | -36 | 36 | 45 | 
+
+#### Shared Waypoints 
+* _LEAVE_WAYPOINT_: This is a placeholder waypoint with coordinates (-48, 0, 0). Its purpose is to direct the robot to a designated final position after all tasks (like launching) are complete. This is used to move the robot out of the way or to a specific end-of-match location. 
+| Position | x | y | heading | 
+|:---------|:-------------:|------:|------:| 
+| LEAVEPOS1 | -48 | 24 | 0 | 
 
 ## User Guide: 
 ### Driver Hub Interface 
