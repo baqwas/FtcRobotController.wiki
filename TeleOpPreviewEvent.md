@@ -23,4 +23,12 @@ The process workflow in this OpMode follows the standard _LinearOpMode_ lifecycl
 | `opModeIsActive()` | Inherited from `LinearOpMode` | **Lifecycle Control**: Returns true as long as the OpMode is running and has not been stopped by the user or the time limit. It is the primary condition for the main control loop. | 
 | `waitForStart()` | Inherited from `LinearOpMode` | **Synchronization**: Pauses execution until the user presses the **START** button on the Driver Station. |
 | `idle()` | Inherited from `LinearOpMode` | **Multitasking Yield**: Pauses the current thread briefly to allow the robot controller's internal systems (like telemetry and loop scheduling) to update smoothly, ensuring the OpMode remains responsive. |
+## Configuration and Initialization Methods 
+
+| Function/Method Name	| FTC SDK/Java Classification	| Primary Function / Role in OpMode | 
+|-----------------------|-------------------------------|-----------------------------------| 
+| `selectAllianceColor()` | Private Custom Method | Pre-run Configuration: Prompts the user to select the Alliance Color (Red/Blue) using `gamepad1` inputs before `waitForStart()`. Dynamically sets the `ALLIANCE_GOAL_TAG_ID` used for vision targeting. | 
+| `initializeHardware()` | Private Custom Method | Hardware Initialization: Maps all devices (`DcMotor, DcMotorEx, IMU, Servo`) from the hardware map. Configures motor directions, sets DcMotorEx (launcher) to `RUN_USING_ENCODER` for velocity control, and sets `ZeroPowerBehavior` for drivetrain motors. | 
+| `initializeVision()` | Private Custom Method | Vision Initialization: Creates and configures the `AprilTagProcessor` and the `VisionPortal`. Sets the camera (`Webcam 1`) and resumes video streaming to make detections available immediately. | 
+
 
