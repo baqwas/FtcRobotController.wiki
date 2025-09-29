@@ -40,16 +40,6 @@ The process workflow in this OpMode follows the standard _LinearOpMode_ lifecycl
 | `handleElevatorSubsystem()` | Private Custom Subsystem | **Elevator/Slide Control** (_Placeholder_): Reads gamepad2.dpad_up and dpad_down to set the motorElevator power. Contains comments for future encoder-based implementation. | 
 | `handleAutoNavigation()` | Private Custom Subsystem | **AutoNav Manager**: Toggles the automatic tracking mode using `gamepad1.b`. When active, it manages the flow, continuously attempting to locate the target AprilTag and calling `driveTowardsAprilTag()`. | 
 | `sendTelemetryUpdates()` | Private Custom Method | Driver Feedback: Gathers data (Runtime, IMU Yaw, Status) and sends it to the Driver Station screen using the `telemetry` object. | 
-#### Subsystem Control Methods (Called in the Main Loop) 
-
-Function/Method Name	FTC SDK/Java Classification	Primary Function / Role in OpMode
-|-----------------------|-------------------------------|-----------------------------------| 
-| `handleFieldCentricDrive()` | Private Custom Subsystem | **Drivetrain Control**: Implements the core Mecanum drivetrain logic. Reads `gamepad1` sticks, retrieves the robot's heading from the `IMU`, and calculates motor powers for field-centric movement. |
-| `handleIntakeSubsystem()` | Private Custom Subsystem | **Intake Control**: Controls the `motorIntake` power based on `gamepad2.left_trigger` (Intake) and `gamepad2.right_trigger` (Outtake). | 
-| `handleLauncherSubsystem()` | Private Custom Subsystem | **Velocity-Controlled Launcher**: Executes the launch state machine (`IDLE`, `SPINNING_UP`, `FIRING`, `RELOADING`). It actively uses the results of `findGoalTag()` and `calculateTargetVelocity()` to set the motor speed via `motorLauncherEx.setVelocity()`. | 
-| `handleElevatorSubsystem()` | Private Custom Subsystem | Elevator/Slide Control (Placeholder): Reads `gamepad2.dpad_up` and `dpad_down` to set the `motorElevator` power. Contains comments for future encoder-based implementation. | 
-| `handleAutoNavigation()` | Private Custom Subsystem | **AutoNav Manager**: Toggles the automatic tracking mode using `gamepad1.b`. When active, it manages the flow, continuously attempting to locate the target AprilTag and calling `driveTowardsAprilTag()`. | 
-| `sendTelemetryUpdates()` | Private Custom Method | **Driver Feedback**: Gathers data (Runtime, IMU Yaw, Status) and sends it to the Driver Station screen using the `telemetry` object. | 
 #### Helper and Utility Methods 
 
 | Function/Method Name | FTC SDK/Java Classification | Primary Function / Role in OpMode |
