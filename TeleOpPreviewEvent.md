@@ -15,8 +15,12 @@ The process workflow in this OpMode follows the standard _LinearOpMode_ lifecycl
 * The `while (opModeIsActive())` loop begins, which is the core of the TeleOp period. 
 * Inside the loop, the robot performs its main tasks, such as: 
   * Calculating and displaying the elapsed time of the match. 
-  * Sending periodic telemetry updates to the Driver Station. 
-  * Pausing execution for a short period (`sleep(100)`) to prevent excessive processor consumption and ensure smooth telemetry updates. 
-#### Termination Phase 
-* The `while` loop continues to run until the `opModeIsActive()` condition becomes false. This happens when the user presses the "Stop" button on the Driver Station or the match timer expires. 
-* Once the loop terminates, the `runOpMode()` method completes, and the OpMode exits gracefully. 
+## OpMode Methods and Roles 
+
+| Function/Method Name	| FTC SDK/Java Classification	| Primary Function / Role in OpMode | 
+|-----------------------|-------------------------------|-----------------------------------| 
+| `runOpMode()` | Overridden `LinearOpMode` Method | **OpMode Entry and Main Loop**: Executes the entire OpMode lifecycle. Calls initialization routines, waits for the 'Start' signal, and then continuously calls all the modular `handle...Subsystem()` methods within the `while (opModeIsActive())` loop. | 
+| `opModeIsActive()` | Inherited from `LinearOpMode` | **Lifecycle Control**: Returns true as long as the OpMode is running and has not been stopped by the user or the time limit. It is the primary condition for the main control loop. | 
+| `waitForStart()` | Inherited from `LinearOpMode` | **Synchronization**: Pauses execution until the user presses the **START** button on the Driver Station. |
+| `idle()` | Inherited from `LinearOpMode` | **Multitasking Yield**: Pauses the current thread briefly to allow the robot controller's internal systems (like telemetry and loop scheduling) to update smoothly, ensuring the OpMode remains responsive. |
+
