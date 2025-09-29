@@ -35,11 +35,11 @@ These states are organized into a sequence (`autoSequence`) that the robot follo
 The uploaded OpMode defines a series of initial Waypoints that serve as key navigational points for the robot's autonomous routine. These are structured in HashMaps based on the robot's selected alliance and starting position. 
 #### Red Alliance Waypoints 
 * _redStartWaypoints_: These are waypoints for the robot's starting positions on the Red Alliance side. Each position (POS1, POS2, POS3) has a unique x, y, and heading to orient the robot correctly at the beginning of the match. 
-| Position | x | y | heading | 
-|:---------|:-------------:|------:|------:| 
-| POS1 | -36 | 36 | 45 | 
-| POS2 | -36 | 36 | 45 | 
-| POS3 | -36 | 36 | 45 | 
+ | Position | x | y | heading | 
+ |:---------|:-------------:|------:|------:| 
+ | POS1 | -36 | 36 | 45 | 
+ | POS2 | -36 | 36 | 45 | 
+ | POS3 | -36 | 36 | 45 | 
 
 * _redGoalWaypoints_: These are waypoints the robot will drive to before or during the process of launching artifacts at the Red Alliance goal. 
 | Position | x | y | heading | 
