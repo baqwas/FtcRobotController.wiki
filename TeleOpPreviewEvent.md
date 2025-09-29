@@ -64,6 +64,7 @@ Here is a summary of all the gamepad buttons and sticks used in the OpMode and t
 ### Gamepad 2 (Mechanisms and Subsystems) 
 
 | Button/Stick | Function/Subsystem | Action | 
+|--------------|--------------------|--------| 
 | **Left Trigger (LT)** | Intake Subsystem | Controls the **Intake** motor power for collecting artifacts. (Power is proportional to trigger press) | 
 | **Right Trigger (RT)** | Intake Subsystem	| Controls the **Outtake** (reversing the intake motor) to reject artifacts. (Power is proportional to trigger press) | 
 | **X Button** | Launcher Subsystem | **Starts the Launcher Spin-Up** (sets the `DcMotorEx` to the velocity calculated for the target distance). Also used to return to the `SPINNING_UP` state from `RELOADING`. | 
