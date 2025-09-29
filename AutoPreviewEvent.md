@@ -43,6 +43,7 @@ The uploaded OpMode defines a series of initial Waypoints that serve as key navi
  | POS3 | -36 | 36 | 45 | 
  
 * _redGoalWaypoints_: These are waypoints the robot will drive to before or during the process of launching artifacts at the Red Alliance goal. 
+ 
 | Position | x | y | heading | 
 |:---------|:-------------:|------:|------:| 
 | POS1 | -36 | 36 | 45 | 
@@ -51,6 +52,7 @@ The uploaded OpMode defines a series of initial Waypoints that serve as key navi
 
 #### Blue Alliance Waypoints
 * _blueStartWaypoints_: These are the starting waypoints for the Blue Alliance side, mirroring the Red Alliance setup but with different coordinates. 
+ 
 | Position | x | y | heading | 
 |:---------|:-------------:|------:|------:| 
 | POS1 | -12 | 12 | 0 | 
@@ -58,6 +60,7 @@ The uploaded OpMode defines a series of initial Waypoints that serve as key navi
 | POS3 | -30 | 60 | 35 | 
 
 * _blueGoalWaypoints_: These are the waypoints for the Blue Alliance goal, corresponding to the three starting positions. 
+ 
 | Position | x | y | heading | 
 |:---------|:-------------:|------:|------:| 
 | POS1 | -36 | 36 | 45 | 
@@ -66,6 +69,7 @@ The uploaded OpMode defines a series of initial Waypoints that serve as key navi
 
 #### Shared Waypoints 
 * _LEAVE_WAYPOINT_: This is a placeholder waypoint with coordinates (-48, 0, 0). Its purpose is to direct the robot to a designated final position after all tasks (like launching) are complete. This is used to move the robot out of the way or to a specific end-of-match location. 
+ 
 | Position | x | y | heading | 
 |:---------|:-------------:|------:|------:| 
 | LEAVEPOS1 | -48 | 24 | 0 | 
