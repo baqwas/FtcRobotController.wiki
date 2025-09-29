@@ -50,29 +50,7 @@ The process workflow in this OpMode follows the standard _LinearOpMode_ lifecycl
 | handleElevatorSubsystem() | Private Custom Subsystem | Elevator/Slide Control (Placeholder): Reads gamepad2.dpad_up and dpad_down to set the motorElevator power. Contains comments for future encoder-based implementation. | 
 | handleAutoNavigation() | Private Custom Subsystem | AutoNav Manager: Toggles the automatic tracking mode using gamepad1.b. When active, it manages the flow, continuously attempting to locate the target AprilTag and calling driveTowardsAprilTag(). | 
 | sendTelemetryUpdates() | Private Custom Method | Driver Feedback: Gathers data (Runtime, IMU Yaw, Status) and sends it to the Driver Station screen using the telemetry object. | 
-## 
-This is an analysis of the methods and functions within the provided TeleOpPreviewEvent.java OpMode, detailing their specific roles and connection to the FTC Robot Controller SDK.
-
-The program is structured as a LinearOpMode using a modular approach where subsystems are executed in a non-blocking manner within the main control loop.
-
-OpMode Methods and Roles
-
-Function/Method Name	FTC SDK/Java Classification	Primary Function / Role in OpMode
-|-----------------------|-------------------------------|-----------------------------------| 
-runOpMode()	Overridden LinearOpMode Method	OpMode Entry and Main Loop: Executes the entire OpMode lifecycle. Calls initialization routines, waits for the 'Start' signal, and then continuously calls all the modular handle...Subsystem() methods within the while (opModeIsActive()) loop.
-opModeIsActive()	Inherited from LinearOpMode	Lifecycle Control: Returns true as long as the OpMode is running and has not been stopped by the user or the time limit. It is the primary condition for the main control loop.
-waitForStart()	Inherited from LinearOpMode	Synchronization: Pauses execution until the user presses the START button on the Driver Station.
-idle()	Inherited from LinearOpMode	Multitasking Yield: Pauses the current thread briefly to allow the robot controller's internal systems (like telemetry and loop scheduling) to update smoothly, ensuring the OpMode remains responsive.
-
-Configuration and Initialization Methods
-
-Function/Method Name	FTC SDK/Java Classification	Primary Function / Role in OpMode
-|-----------------------|-------------------------------|-----------------------------------| 
-selectAllianceColor()	Private Custom Method	Pre-run Configuration: Prompts the user to select the Alliance Color (Red/Blue) using gamepad1 inputs before waitForStart(). Dynamically sets the ALLIANCE_GOAL_TAG_ID used for vision targeting.
-initializeHardware()	Private Custom Method	Hardware Initialization: Maps all devices (DcMotor, DcMotorEx, IMU, Servo) from the hardware map. Configures motor directions, sets DcMotorEx (launcher) to RUN_USING_ENCODER for velocity control, and sets ZeroPowerBehavior for drivetrain motors.
-initializeVision()	Private Custom Method	Vision Initialization: Creates and configures the AprilTagProcessor and the VisionPortal. Sets the camera (Webcam 1) and resumes video streaming to make detections available immediately.
-
-#### Subsystem Control Methods (Called in the Main Loop)
+#### Subsystem Control Methods (Called in the Main Loop) 
 
 Function/Method Name	FTC SDK/Java Classification	Primary Function / Role in OpMode
 |-----------------------|-------------------------------|-----------------------------------| 
