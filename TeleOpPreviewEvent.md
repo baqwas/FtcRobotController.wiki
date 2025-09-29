@@ -27,29 +27,29 @@ The process workflow in this OpMode follows the standard _LinearOpMode_ lifecycl
 
 | Function/Method Name	| FTC SDK/Java Classification	| Primary Function / Role in OpMode | 
 |-----------------------|-------------------------------|-----------------------------------| 
-| `selectAllianceColor()` | Private Custom Method | Pre-run Configuration: Prompts the user to select the Alliance Color (Red/Blue) using `gamepad1` inputs before `waitForStart()`. Dynamically sets the `ALLIANCE_GOAL_TAG_ID` used for vision targeting. | 
-| `initializeHardware()` | Private Custom Method | Hardware Initialization: Maps all devices (`DcMotor, DcMotorEx, IMU, Servo`) from the hardware map. Configures motor directions, sets DcMotorEx (launcher) to `RUN_USING_ENCODER` for velocity control, and sets `ZeroPowerBehavior` for drivetrain motors. | 
-| `initializeVision()` | Private Custom Method | Vision Initialization: Creates and configures the `AprilTagProcessor` and the `VisionPortal`. Sets the camera (`Webcam 1`) and resumes video streaming to make detections available immediately. | 
+| `selectAllianceColor()` | Private Custom Method | **Pre-run Configuration**: Prompts the user to select the Alliance Color (Red/Blue) using `gamepad1` inputs before `waitForStart()`. Dynamically sets the `ALLIANCE_GOAL_TAG_ID` used for vision targeting. | 
+| `initializeHardware()` | Private Custom Method | **Hardware Initialization**: Maps all devices (`DcMotor, DcMotorEx, IMU, Servo`) from the hardware map. Configures motor directions, sets DcMotorEx (launcher) to `RUN_USING_ENCODER` for velocity control, and sets `ZeroPowerBehavior` for drivetrain motors. | 
+| `initializeVision()` | Private Custom Method | **Vision Initialization**: Creates and configures the `AprilTagProcessor` and the `VisionPortal`. Sets the camera (`Webcam 1`) and resumes video streaming to make detections available immediately. | 
+## Subsystem Control Methods (called in the Main Loop) 
 
-<h3>Subsystem Control Methods (Called in the Main Loop)</h3><p></p><div class="horizontal-scroll-wrapper"><div class="table-block-component"><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->
-Function/Method Name | FTC SDK/Java Classification | Primary Function / Role in OpMode
--- | -- | --
-handleFieldCentricDrive() | Private Custom Subsystem | Drivetrain Control: Implements the core Mecanum drivetrain logic. Reads gamepad1 sticks, retrieves the robot's heading from the IMU, and calculates motor powers for field-centric movement.
-handleIntakeSubsystem() | Private Custom Subsystem | Intake Control: Controls the motorIntake power based on gamepad2.left_trigger (Intake) and gamepad2.right_trigger (Outtake).
-handleLauncherSubsystem() | Private Custom Subsystem | Velocity-Controlled Launcher: Executes the launch state machine (IDLE, SPINNING_UP, FIRING, RELOADING). It actively uses the results of findGoalTag() and calculateTargetVelocity() to set the motor speed via motorLauncherEx.setVelocity().
-handleElevatorSubsystem() | Private Custom Subsystem | Elevator/Slide Control (Placeholder): Reads gamepad2.dpad_up and dpad_down to set the motorElevator power. Contains comments for future encoder-based implementation.
-handleAutoNavigation() | Private Custom Subsystem | AutoNav Manager: Toggles the automatic tracking mode using gamepad1.b. When active, it manages the flow, continuously attempting to locate the target AprilTag and calling driveTowardsAprilTag().
-sendTelemetryUpdates() | Private Custom Method | Driver Feedback: Gathers data (Runtime, IMU Yaw, Status) and sends it to the Driver Station screen using the telemetry object.
+| Function/Method Name	| FTC SDK/Java Classification	| Primary Function / Role in OpMode | 
+|-----------------------|-------------------------------|-----------------------------------| 
+| `handleFieldCentricDrive()` | Private Custom Subsystem | **Drivetrain Control**: Implements the core Mecanum drivetrain logic. Reads `gamepad1` sticks, retrieves the robot's heading from the `IMU`, and calculates motor powers for field-centric movement. | 
+| `handleIntakeSubsystem()` | Private Custom Subsystem | Intake Control: Controls the `motorIntake` power based on `gamepad2.left_trigger` (Intake) and `gamepad2.right_trigger` (Outtake). | 
+| `handleLauncherSubsystem()` | Private Custom Subsystem | **Velocity-Controlled Launcher**: Executes the launch state machine (`IDLE`, `SPINNING_UP`, `FIRING`, `RELOADING`). It actively uses the results of `findGoalTag()` and `calculateTargetVelocity()` to set the motor speed via `motorLauncherEx.setVelocity()`. | 
+| `handleElevatorSubsystem()` | Private Custom Subsystem | **Elevator/Slide Control** (_Placeholder_): Reads gamepad2.dpad_up and dpad_down to set the motorElevator power. Contains comments for future encoder-based implementation. | 
+| `handleAutoNavigation()` | Private Custom Subsystem | **AutoNav Manager**: Toggles the automatic tracking mode using `gamepad1.b`. When active, it manages the flow, continuously attempting to locate the target AprilTag and calling `driveTowardsAprilTag()`. | 
+| `sendTelemetryUpdates()` | Private Custom Method | Driver Feedback: Gathers data (Runtime, IMU Yaw, Status) and sends it to the Driver Station screen using the `telemetry` object. | 
+## Subsystem Control Methods (Called in the Main Loop) 
 
-Subsystem Control Methods (Called in the Main Loop)
-
-Function/Method Name	FTC SDK/Java Classification	Primary Function / Role in OpMode
-handleFieldCentricDrive()	Private Custom Subsystem	Drivetrain Control: Implements the core Mecanum drivetrain logic. Reads gamepad1 sticks, retrieves the robot's heading from the IMU, and calculates motor powers for field-centric movement.
-handleIntakeSubsystem()	Private Custom Subsystem	Intake Control: Controls the motorIntake power based on gamepad2.left_trigger (Intake) and gamepad2.right_trigger (Outtake).
-handleLauncherSubsystem()	Private Custom Subsystem	Velocity-Controlled Launcher: Executes the launch state machine (IDLE, SPINNING_UP, FIRING, RELOADING). It actively uses the results of findGoalTag() and calculateTargetVelocity() to set the motor speed via motorLauncherEx.setVelocity().
-handleElevatorSubsystem()	Private Custom Subsystem	Elevator/Slide Control (Placeholder): Reads gamepad2.dpad_up and dpad_down to set the motorElevator power. Contains comments for future encoder-based implementation.
-handleAutoNavigation()	Private Custom Subsystem	AutoNav Manager: Toggles the automatic tracking mode using gamepad1.b. When active, it manages the flow, continuously attempting to locate the target AprilTag and calling driveTowardsAprilTag().
-sendTelemetryUpdates()	Private Custom Method	Driver Feedback: Gathers data (Runtime, IMU Yaw, Status) and sends it to the Driver Station screen using the telemetry object. 
+| Function/Method Name | FTC SDK/Java Classification | Primary Function / Role in OpMode | 
+|-----------------------|-------------------------------|-----------------------------------| 
+| handleFieldCentricDrive() | Private Custom Subsystem | Drivetrain Control: Implements the core Mecanum drivetrain logic. Reads gamepad1 sticks, retrieves the robot's heading from the IMU, and calculates motor powers for field-centric movement. | 
+| handleIntakeSubsystem() | Private Custom Subsystem | Intake Control: Controls the motorIntake power based on gamepad2.left_trigger (Intake) and gamepad2.right_trigger (Outtake). | 
+| handleLauncherSubsystem() | Private Custom Subsystem | Velocity-Controlled Launcher: Executes the launch state machine (IDLE, SPINNING_UP, FIRING, RELOADING). It actively uses the results of findGoalTag() and calculateTargetVelocity() to set the motor speed via motorLauncherEx.setVelocity(). | 
+| handleElevatorSubsystem() | Private Custom Subsystem | Elevator/Slide Control (Placeholder): Reads gamepad2.dpad_up and dpad_down to set the motorElevator power. Contains comments for future encoder-based implementation. | 
+| handleAutoNavigation() | Private Custom Subsystem | AutoNav Manager: Toggles the automatic tracking mode using gamepad1.b. When active, it manages the flow, continuously attempting to locate the target AprilTag and calling driveTowardsAprilTag(). | 
+| sendTelemetryUpdates() | Private Custom Method | Driver Feedback: Gathers data (Runtime, IMU Yaw, Status) and sends it to the Driver Station screen using the telemetry object. | 
 ## 
 This is an analysis of the methods and functions within the provided TeleOpPreviewEvent.java OpMode, detailing their specific roles and connection to the FTC Robot Controller SDK.
 
@@ -58,6 +58,7 @@ The program is structured as a LinearOpMode using a modular approach where subsy
 OpMode Methods and Roles
 
 Function/Method Name	FTC SDK/Java Classification	Primary Function / Role in OpMode
+|-----------------------|-------------------------------|-----------------------------------| 
 runOpMode()	Overridden LinearOpMode Method	OpMode Entry and Main Loop: Executes the entire OpMode lifecycle. Calls initialization routines, waits for the 'Start' signal, and then continuously calls all the modular handle...Subsystem() methods within the while (opModeIsActive()) loop.
 opModeIsActive()	Inherited from LinearOpMode	Lifecycle Control: Returns true as long as the OpMode is running and has not been stopped by the user or the time limit. It is the primary condition for the main control loop.
 waitForStart()	Inherited from LinearOpMode	Synchronization: Pauses execution until the user presses the START button on the Driver Station.
@@ -66,6 +67,7 @@ idle()	Inherited from LinearOpMode	Multitasking Yield: Pauses the current thread
 Configuration and Initialization Methods
 
 Function/Method Name	FTC SDK/Java Classification	Primary Function / Role in OpMode
+|-----------------------|-------------------------------|-----------------------------------| 
 selectAllianceColor()	Private Custom Method	Pre-run Configuration: Prompts the user to select the Alliance Color (Red/Blue) using gamepad1 inputs before waitForStart(). Dynamically sets the ALLIANCE_GOAL_TAG_ID used for vision targeting.
 initializeHardware()	Private Custom Method	Hardware Initialization: Maps all devices (DcMotor, DcMotorEx, IMU, Servo) from the hardware map. Configures motor directions, sets DcMotorEx (launcher) to RUN_USING_ENCODER for velocity control, and sets ZeroPowerBehavior for drivetrain motors.
 initializeVision()	Private Custom Method	Vision Initialization: Creates and configures the AprilTagProcessor and the VisionPortal. Sets the camera (Webcam 1) and resumes video streaming to make detections available immediately.
@@ -73,6 +75,7 @@ initializeVision()	Private Custom Method	Vision Initialization: Creates and conf
 Subsystem Control Methods (Called in the Main Loop)
 
 Function/Method Name	FTC SDK/Java Classification	Primary Function / Role in OpMode
+|-----------------------|-------------------------------|-----------------------------------| 
 handleFieldCentricDrive()	Private Custom Subsystem	Drivetrain Control: Implements the core Mecanum drivetrain logic. Reads gamepad1 sticks, retrieves the robot's heading from the IMU, and calculates motor powers for field-centric movement.
 handleIntakeSubsystem()	Private Custom Subsystem	Intake Control: Controls the motorIntake power based on gamepad2.left_trigger (Intake) and gamepad2.right_trigger (Outtake).
 handleLauncherSubsystem()	Private Custom Subsystem	Velocity-Controlled Launcher: Executes the launch state machine (IDLE, SPINNING_UP, FIRING, RELOADING). It actively uses the results of findGoalTag() and calculateTargetVelocity() to set the motor speed via motorLauncherEx.setVelocity().
@@ -83,6 +86,7 @@ sendTelemetryUpdates()	Private Custom Method	Driver Feedback: Gathers data (Runt
 Helper and Utility Methods
 
 Function/Method Name	FTC SDK/Java Classification	Primary Function / Role in OpMode
+|-----------------------|-------------------------------|-----------------------------------| 
 calculateTargetVelocity(double range)	Private Custom Method	Kinematics Calculation: Uses the provided range (distance to the goal) to calculate the required launch velocity (in ticks per second) using a predefined quadratic equation. The result is used as the target for DcMotorEx.setVelocity().
 findGoalTag()	Private Custom Helper	Vision Processing: Searches the current list of detections provided by the AprilTagProcessor to find the specific Alliance Goal Tag (ALLIANCE_GOAL_TAG_ID) and returns its data structure.
 driveTowardsAprilTag(AprilTagDetection detection)	Private Custom Helper	Proportional Driving: Calculates motor power adjustments based on the target AprilTag's pose data (Range, Bearing, Yaw) to drive the robot directly toward the goal.
