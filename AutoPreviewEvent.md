@@ -14,7 +14,7 @@ This program requires the following hardware components, configured with the spe
   * Webcam1 (WebcamName) - A standard webcam 
 ## Program Logic and Features 
 ### AprilTag Localization: 
-The OpMode uses the AprilTagProcessor to detect and identify AprilTags in the camera's view. It specifically looks for an "Obelisk" tag (ID 1) and a "Goal" tag (either ID 24 for Red Alliance or ID 20 for Blue Alliance). 
+The OpMode uses the AprilTagProcessor to detect and identify AprilTags in the camera's view. It specifically looks for an "Obelisk" tag (IDs 21, 22 or 23) and a "Goal" tag (either ID 24 for Red Alliance or ID 20 for Blue Alliance). 
 ### Coordinate System: 
 The robot's position and heading are calculated based on the detected AprilTags. It uses a corrected pose that accounts for the camera's mounting offset relative to the robot's center. 
 ### Proportional Control: 
