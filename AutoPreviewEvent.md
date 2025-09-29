@@ -39,8 +39,8 @@ Pre-Match Setup
   On the Driver Hub, select the AutoPreviewEvent OpMode from the list. 
 * Choose Alliance: 
   Before pressing START, the telemetry screen will display a message prompting you to choose your alliance. 
-* Press X on Gamepad 1 for the Red Alliance. 
-* Press B on Gamepad 1 for the Blue Alliance. 
+* Press X or □ on Gamepad 1 for the Red Alliance. 
+* Press B or ○ on Gamepad 1 for the Blue Alliance. 
 The Driver Hub's telemetry will update to show your current selection. 
 During the Autonomous Period 
 Once you press START, the OpMode will begin executing. The telemetry on the Driver Hub will provide real-time feedback on the robot's status and performance. This is critical for debugging and tuning. 
