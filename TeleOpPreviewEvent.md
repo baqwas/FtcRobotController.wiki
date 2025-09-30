@@ -83,6 +83,7 @@ This chart illustrates how the three vision inputs are independently processed u
 | 2. Lateral Control | Bearing Error (ftcPose.bearing) | Strafe Drive = Bearing Error ×0.02 | Strafe Left / Right Power | 
 | 3. Alignment Control | Yaw Error (ftcPose.yaw) | Turn Drive = Yaw Error ×0.015 | Rotation (Turning) Power | 
 | FUSION | All three Drive Powers | motorPower = RangeDrive + StrafeDrive + TurnDrive | Combined Motor Commands (Sent to Mecanum Wheels) | 
+<img width="3840" height="3140" alt="driveTowardsAprilTag-1" src="https://github.com/user-attachments/assets/3dd905e5-5a96-45c5-8947-66ec5f098152" />
 
 This process demonstrates sensor fusion because the final decision for robot movement (which motors get which power) is an aggregate of three distinct, simultaneous environmental measurements. 
 ### `handleAutoNavigation()` State Machine Logic 
@@ -129,6 +130,7 @@ This logic controls the on/off state of the vision-based autonomous movement.
 |-------|--------------------|-----------------------|-------------------|------------| 
 | IDLE | OpMode Start / Termination | Robot runs with `handleFieldCentricDrive()` | `gamepad1.b` is pressed | ACTIVE | 
 | ACTIVE | `gamepad1.b` press from IDLE | Repeatedly calls `findGoalTag()` and `driveTowardsAprilTag(`) | 1. `ftcPose.range` is met (success). 2. `gamepad1.b pressed` (override). 3. Tag is lost (`null` detection). | IDLE | 
+<img width="3840" height="2842" alt="driveTowardsAprilTag-2" src="https://github.com/user-attachments/assets/63d20c36-4d3b-43c9-b130-6288a904758a" />
 
 ## User Instructions 
 ### Gamepad 1 Driver 
@@ -156,3 +158,40 @@ When AutoNav is **NOT** active (default mode), you have full Field-Centric Contr
 * **Left Stick**: Movement (Forward/Backward and Strafe) 
 * **Right Stick X**: Rotation 
 * **A Button**: Reset the robot's Forward direction (Yaw). This is essential for maintaining accurate Field-Centric movement.
+## Robot Control during TeleOp 
+This section summarizes all controls for the Gamepad 1 Operator (Drive) and the Gamepad 2 Operator (Mechanisms) during the TeleOp period. 
+### Pre-Start Configuration (prior to selecting START) 
+Action Required by Gamepad 1 Driver: Select the Alliance Color 
+
+Control	Action	Note
+B Button	Select Red Alliance	Sets the launcher target to the RED_GOAL_TAG_ID (e.g., 3).
+X Button	Select Blue Alliance	Sets the launcher target to the BLUE_GOAL_TAG_ID (e.g., 5).
+Telemetry Check	Verify Selection	Look at the Driver Station telemetry to confirm "Selected Alliance" and "Goal Tag ID" are correct before pressing START. 
+### Gamepad 1: Drivetrain and Navigation (Primary Driver) 
+This gamepad controls the movement of the robot using Field-Centric Drive and initiates the automated targeting sequence. 
+
+| Control | Function | Details & Notes | 
+|---------|----------|-----------------| 
+| **Left Stick** | **Field-Centric Translation** | Pushes the robot **Forward/Backward** (Y-axis) and **Strafe Left/Right** (X-axis) relative to the field, regardless of the robot's current heading. | 
+| **Right Stick (X-Axis)** | **Rotation (Yaw)** | Rotates the robot in place around the center axis. | 
+| **A Button** | **Reset Yaw** | **CRITICAL**: Press this button when the robot is facing the desired "Forward" direction to re-align the Field-Centric coordinate system. | 
+| **B Button** | **Auto-Navigation Toggle** | **Press 1**: Activates AutoNav. Robot stops manual input and uses AprilTag vision to automatically drive to a fixed distance (6 inches) from the Alliance GOAL tag. **Press 2 (or on Success)**: Deactivates AutoNav and returns control to the joysticks. | 
+| **All Joysticks** | **DISABLED** | **NOTE**: When AutoNav is **ACTIVE**, the joysticks are ignored. Use the B button to cancel and regain control. | 
+### Gamepad 2: Mechanisms and Subsystems (Secondary Driver) 
+This gamepad controls the intake, velocity-controlled launcher, and the elevator slides. 
+
+| Control | Function | Details & Subsystem State Notes | 
+|---------|----------|---------------------------------| 
+| **Left Trigger (LT)** | **Intake In** | Runs the intake motor to collect artifacts. Power is proportional to how far the trigger is pressed. | 
+| **Right Trigger (RT)** | **Outtake / Reject** | Reverses the intake motor. Power is proportional to how far the trigger is pressed. |
+| **X Button** | **Launcher Spin-Up / Ready** | **Initial Press**: Transitions the launcher to the `SPINNING_UP` state. The motor uses the AprilTag distance to set the precise required velocity via PID control. | 
+| **B Button** | **Launch / Fire Gate** | Transitions the launcher to the `FIRING` state. Opens the `servoGate` for 0.5 seconds to eject the artifact, then automatically reloads. **Only works when the launcher is already spinning.** | 
+| **Y Button** | **Launcher Emergency Stop** | Forces the launcher subsystem immediately to the `IDLE` state, stopping the launcher motor. Use to quickly power down the launcher. | 
+| **D-Pad Up** | **Elevator Raise** | Runs the elevator motor to raise the linear slides. (_Currently uses power control; future versions will use encoder positions_). | 
+| **D-Pad Down** | **Elevator Lower** | Runs the elevator motor to lower the linear slides. (_Currently uses power control; future versions will use encoder positions_). | 
+#### Important Operational Notes 
+* **Velocity Control is Distance-Based**: The velocity the launcher spins at (when pressing X) is not fixed. It is calculated in real-time based on the distance (Range) to the Alliance GOAL tag. If the tag is not visible, it will spin at a default velocity corresponding to 36 inches.
+
+* **Telemetry is Your Friend**: Always monitor the Driver Station telemetry screen, especially when using AutoNav, to see the robot's current **Yaw**, **AutoNav Mode**, and the **Launcher Velocity** being targeted.
+
+* **Modular Safety**: The systems are designed to be non-blocking. For example, you can raise the elevator (**G2 D-Pad Up**) while the primary driver is controlling movement (**G1 Left Stick**).
