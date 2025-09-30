@@ -220,3 +220,29 @@ public class DecodeTeleOp extends LinearOpMode {
 By putting the state machine logic in a separate class, you make your main TeleOp file more readable and easier to debug. 
 You can add manual overrides to your state machine for when drivers need to take direct control, as shown in the example's `if (scoringMachine.getCurrentState() == ScoringState.IDLE)` block.
 
+# Gamepad Button Correspondence Table 
+This table maps the common button names used in the FTC SDK (which primarily uses Xbox terminology) to their physical counterparts on a PlayStation-style controller. 
+
+| FTC SDK Name (Xbox Layout) | PlayStation (PS4/PS5) Button | Common Function (Mecanum Drive) |
+|----------------------------|------------------------------|---------------------------------|
+| A | Cross (X) | General action, often used for intake/outtake |
+| B | Circle (O) | General action, often used to stop a mechanism | 
+| X | Square (□) | General action, often used for a secondary toggle | 
+| Y | Triangle (△) | General action, often used for arm/lift presets | 
+| dpad_up | D-Pad Up | Manual adjustment, fine control | 
+| dpad_down | D-Pad Down | Manual adjustment, fine control | 
+| dpad_left | D-Pad Left | Manual adjustment, fine control | 
+| dpad_right | D-Pad Right | Manual adjustment, fine control | 
+| left_bumper | L1 / LB | Mechanism activation (e.g., lower arm) | 
+| right_bumper | R1 / RB | Mechanism activation (e.g., raise arm) | 
+| left_trigger | L2 / LT | Analog input, often for speed scaling or smooth control | 
+| right_trigger | R2 / RT | Analog input, often for speed scaling or smooth control | 
+| left_stick_x | Left Stick (X-axis) | Mecanum Strafe (side-to-side movement) | 
+| left_stick_y | Left Stick (Y-axis) | Mecanum Drive (forward/backward movement) |
+
+right_stick_x	Right Stick (X-axis)	Mecanum Turn (rotation/yaw).
+right_stick_y	Right Stick (Y-axis)	Secondary mechanism control (e.g., fine lift control).
+left_stick_button	L3 / Left Stick Click	Toggle or quick reset function.
+right_stick_button	R3 / Right Stick Click	Toggle or quick reset function.
+start	Options	Used to start or exit certain sub-modes (like the alliance selection in your TeleOpPreviewEvent.java).
+back	Share / Select	Used for utility functions or mode switching.
