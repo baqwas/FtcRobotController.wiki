@@ -130,3 +130,21 @@ This logic controls the on/off state of the vision-based autonomous movement.
 | IDLE | OpMode Start / Termination | Robot runs with `handleFieldCentricDrive()` | `gamepad1.b` is pressed | ACTIVE | 
 | ACTIVE | `gamepad1.b` press from IDLE | Repeatedly calls `findGoalTag()` and `driveTowardsAprilTag(`) | 1. `ftcPose.range` is met (success). 2. `gamepad1.b pressed` (override). 3. Tag is lost (`null` detection). | IDLE | 
 
+## User Instructions 
+### Gamepad 1 Driver 
+The `handleAutoNavigation()` system is designed to take momentary control of the drive system to execute a precise alignment maneuver. 
+#### Enabling Auto-Navigation Mode 
+This mode attempts to automatically drive the robot towards the pre-selected Alliance GOAL AprilTag. 
+
+| Control | Action | When to Use | Robot Behavior | 
+|---------|--------|-------------|----------------| 
+| **B Button** (Once) | **Activate AutoNav** | When the Alliance GOAL AprilTag is visible in the camera, and you want to lock the robot onto the target for a precise launch position. | The robot will immediately stop responding to the joysticks and will begin moving itself forward, strafing, and rotating to reach a fixed position 6 inches away from the target tag. | 
+#### Managing the Robot in Auto-Navigation Mode (Active)  
+Once AutoNav is active, the robot is in a closed-loop control system. **The joysticks are disabled**. 
+
+| Control | Action | Purpose | **CRITICAL Behavior** |
+|---------|--------|---------|-----------------------| 
+| **All Joysticks** | **No Effect** | The `handleFieldCentricDrive(`) module is bypassed when `isAutoNavActive` is true. Do not attempt to move the robot with the sticks. | The robot ignores all manual drive inputs. | 
+| **B Button** (Once) | **Override/Cancel** | Press this button if the robot is moving incorrectly, if you need to reposition manually, or if the target tag becomes obscured. | Immediately stops all drive motors and returns control to the joysticks. This is your safety stop. | 
+
+
