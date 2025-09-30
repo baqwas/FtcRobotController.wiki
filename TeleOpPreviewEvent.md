@@ -76,12 +76,14 @@ Here is a summary of all the gamepad buttons and sticks used in the OpMode and t
 ## Control Algorithms 
 ### Sensor Fusion in `driveTowardsAprilTag()` - Three-Axis P-Control 
 This chart illustrates how the three vision inputs are independently processed using P-Control and then combined (fused) to create the final, unified drive command: 
+
 | Step | Sensor Data / Input | Calculation (P-Control) | Output Motion Component | 
 |------|---------------------|-------------------------|-------------------------| 
 | 1. Depth Control | Range Error (ftcPose.range - 6.0 in) | Range Drive = Range Error ×0.1 | Forward / Backward Power | 
 | 2. Lateral Control | Bearing Error (ftcPose.bearing) | Strafe Drive = Bearing Error ×0.02 | Strafe Left / Right Power | 
 | 3. Alignment Control | Yaw Error (ftcPose.yaw) | Turn Drive = Yaw Error ×0.015 | Rotation (Turning) Power | 
 | FUSION | All three Drive Powers | motorPower = RangeDrive + StrafeDrive + TurnDrive | Combined Motor Commands (Sent to Mecanum Wheels) | 
+
 This process demonstrates sensor fusion because the final decision for robot movement (which motors get which power) is an aggregate of three distinct, simultaneous environmental measurements. 
 ### `handleAutoNavigation()` State Machine Logic 
 This logic controls the on/off state of the vision-based autonomous movement. 
