@@ -36,4 +36,17 @@ This `OpMode` is a diagnostic tool with limited user interaction. Its purpose is
 #### Post-OpMode
 * Press the **STOP** button on the Driver Hub to end the program. The `VisionPortal` will automatically close, saving resources.
 
+# Core Calculations 
+The key to this calculation lies within the FTC SDK's `AprilTagProcessor`, which uses the principle of **Perspective-n-Point** (PnP) **problem solving** to perform the coordinate transformation. The process works by linking three critical coordinate frames:
+* **Tag Frame** (T): The local coordinate frame of the detected AprilTag. 
+* **Camera Frame** (C): The coordinate frame of the robot's camera. 
+* **Field Frame** (F): The global coordinate frame of the competition field (usually fixed at a corner). 
+## Pnp and Pose Estimation 
+The vision processor solves the PnP problem to get the pose (position and orientation) of the Tag relative to the Camera. This results in the transformation matrix T<sub>C←T</sub>​. 
+* **Output**: The FTC SDK gives you this result as `AprilTagDetection.ftcPose`, which is the position of the Tag as seen by the Camera (where x is right, y is forward, z is up from the camera). 
+## Robot Localization (Camera Position in Field Frame) 
+Robot Localization (Camera Position in Field Frame)
+To find the robot's (or camera's) position P<sub>C</sub>​ in the Field Frame, the following transformation must occur: 
+P<sub>Field</sub>​=T<sub>F←T</sub>​⋅T<sub>T←C</sub> ​
+
 <[prev]()> <[home]()>
