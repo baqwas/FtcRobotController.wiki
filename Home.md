@@ -243,6 +243,5 @@ This table maps the common button names used in the FTC SDK (which primarily use
 | right_stick_y | Right Stick (Y-axis) | Secondary mechanism control (e.g., fine lift control) | 
 | left_stick_button | L3 / Left Stick Click | Toggle or quick reset function | 
 | right_stick_button | R3 / Right Stick Click | Toggle or quick reset function | 
-
-start	Options	Used to start or exit certain sub-modes (like the alliance selection in your TeleOpPreviewEvent.java).
-back	Share / Select	Used for utility functions or mode switching.
+| start | Options | Used to start or exit certain sub-modes (like the alliance selection in your `TeleOpPreviewEvent`)
+| back | Share / Select | Used for utility functions or mode switching | 
