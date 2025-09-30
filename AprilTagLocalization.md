@@ -47,6 +47,43 @@ The vision processor solves the PnP problem to get the pose (position and orient
 ## Robot Localization (Camera Position in Field Frame) 
 Robot Localization (Camera Position in Field Frame)
 To find the robot's (or camera's) position P<sub>C</sub>​ in the Field Frame, the following transformation must occur: 
+
 P<sub>Field</sub>​=T<sub>F←T</sub>​⋅T<sub>T←C</sub> ​
+
+The steps are: 
+* Known Tag Position (T<sub>F←T</sub>​): This is the fixed, known location of the AprilTag on the field (e.g., the coordinates for ID 20 or 24). This is defined by the user (typically in a static `AprilTagProcessor.TagLibrary`). 
+* Camera Pose (T<sub>T←C</sub>​): The pose of the Camera as seen from the Tag. This is the **inverse** of the vision output.
+
+The primary calculation is: 
+P<sub>Camera_in_Field</sub>​=T<sub>F←T</sub>​⋅(T<sub>C←T</sub>​)<sup>−1</sup>
+
+The result, P<sub>Camera_in_Field</sub>​, gives you the (X,Y,Z) coordinates and (_Pitch_, _Roll_, _Yaw_) orientation of the camera relative to the field origin. 
+### Robot Position (Robot Position in Field Frame) 
+The final step is to translate the camera position to the robot center (or drive base center), which is constant. 
+P<sub>Robot_in_Field</sub>​=P<sub>Camera_in_Field</sub>​⋅(T<sub>Camera_in_Robot​</sub>) 
+* T<sub>Camera_in_Robot</sub>​ is the **fixed**, **known offset** of the camera relative to the robot's center, which the team defines during initialization. 
+### Calculations Assumptions 
+The accuracy of the robot's field coordinates hinges on several critical assumptions: 
+* **Accurate Tag Library**: The Field Frame coordinates (**T**<sub>F←T</sub>​) for AprilTags 20 and 24 must be _perfectly known_ and defined in the `TagLibrary`. 
+* **Accurate Camera Calibration**: The camera's **intrinsic parameters** (focal length, lens distortion coefficients) must be correctly calibrated. This is handled by the `AprilTagProcessor` using a calibration file, but bad calibration leads to large position errors. 
+* **Accurate Camera-to-Robot Offset**: The physical offset (**T**<sub>Camera_in_Robot</sub>​) between the camera lens center and the robot's true center of rotation must be measured and defined precisely (in inches/mm). 
+* **Rigid Mounting**: The camera must be rigidly mounted to the robot. Any flex or movement causes immediate errors in the reported pose. 
+* **Tag Planarity**: The AprilTags themselves are assumed to be perfectly flat and orthogonal to the field's coordinate axes (e.g., perpendicular to the floor/wall). 
+
+```
+The following code is from the OpMode: 
+telemetry.addLine(String.format(Locale.US,"XYZ %6.1f %6.1f %6.1f  (inch)",
+    detection.robotPose.getPosition().x,
+    detection.robotPose.getPosition().y,
+    detection.robotPose.getPosition().z));
+// ...
+telemetry.addLine(String.format(Locale.US,"PRY %6.1f %6.1f %6.1f  (deg)",
+    detection.robotPose.getOrientation().getPitch(AngleUnit.DEGREES),
+    detection.robotPose.getOrientation().getRoll(AngleUnit.DEGREES),
+    detection.robotPose.getOrientation().getYaw(AngleUnit.DEGREES)));
+```
+
+The key here is `detection.robotPose`. This object is the result of the entire multi-step transformation process implemented internally by the FTC SDK: it represents the Position and Orientation of the Robot Center (after accounting for camera offset) in the Field Coordinate Frame. 
+The OpMode retrieves the result of the coordinate transformation performed internally by the SDK package `AprilTagProcessor`.
 
 <[prev]()> <[home]()>
