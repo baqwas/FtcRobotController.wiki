@@ -74,27 +74,55 @@ Here is a summary of all the gamepad buttons and sticks used in the OpMode and t
 | **D-Pad Down** | Elevator Subsystem (Placeholder) | Lowers the Elevator/Slides (Sets motor power to a negative value). | 
 
 ## Control Algorithms 
-### Sensor Fusion in `driveTowardsAprilTag()` 
-### Three-Axis P-Control 
-```mermaid
-graph TD
-    subgraph AprilTag Vision System (Input Sensor Data)
-        A[Range (Distance Error)] --> |P-Gain (0.1)| B(Range Drive Power: Forward/Backward)
-        C[Bearing (Strafe Error)] --> |P-Gain (0.02)| D(Strafe Drive Power: Left/Right)
-        E[Yaw (Heading Error)] --> |P-Gain (0.015)| F(Turn Drive Power: Rotation)
-    end
+### Sensor Fusion in `driveTowardsAprilTag()` - Three-Axis P-Control 
+This chart illustrates how the three vision inputs are independently processed using P-Control and then combined (fused) to create the final, unified drive command: 
+| Step | Sensor Data / Input | Calculation (P-Control) | Output Motion Component | 
+|------|---------------------|-------------------------|-------------------------| 
+| 1. Depth Control | Range Error (ftcPose.range - 6.0 in) | Range Drive = Range Error ×0.1 | Forward / Backward Power | 
+| 2. Lateral Control | Bearing Error (ftcPose.bearing) | Strafe Drive = Bearing Error ×0.02 | Strafe Left / Right Power | 
+| 3. Alignment Control | Yaw Error (ftcPose.yaw) | Turn Drive = Yaw Error ×0.015 | Rotation (Turning) Power | 
+| FUSION | All three Drive Powers | motorPower = RangeDrive + StrafeDrive + TurnDrive | Combined Motor Commands (Sent to Mecanum Wheels) | 
+This process demonstrates sensor fusion because the final decision for robot movement (which motors get which power) is an aggregate of three distinct, simultaneous environmental measurements. 
+### `handleAutoNavigation()` State Machine Logic 
+This logic controls the on/off state of the vision-based autonomous movement. 
++----------------+
+|  IDLE (MANUAL) |
+| (Default State)|
++-------+--------+
+        |
+        |  1. Gamepad 1 B Pressed
+        |     AND Target Visible
+        |
+        v
++----------------+
+| ACTIVE (Auto)  |
+| (Vision Track) |
++-------+--------+
+        |
+        |  2. Drive Towards Tag
+        v
++------------------------------------------------+
+| Termination Check (In `driveTowardsAprilTag()`) |
++------------------+-----------------------------+
+   |                |                       |
+   | Success        | User Override         | Vision Lost
+   | (Range Error < 0.5) | (Gamepad 1 B Pressed) | (Detection == null)
+   v                v                       v
++----------------+  +----------------+  +----------------+
+| END_NAV        |  | TOGGLE_OFF     |  | FAIL (Stop)    |
+| (Nav Complete) |  | (Manual Return)|  | (Error Logged) |
++----------------+  +----------------+  +----------------+
+   |                |                       |
+   +----------------+-----------------------+
+                    |
+                    v
+          +----------------+
+          |  IDLE (MANUAL) |
+          +----------------+ 
+#### Detailed State Table 
 
-    subgraph Sensor Fusion & Motor Command
-        B --> G{Sum & Clip Motor Powers}
-        D --> G
-        F --> G
-
-        G --> H1[Motor Left Front]
-        G --> H2[Motor Left Back]
-        G --> H3[Motor Right Front]
-        G --> H4[Motor Right Back]
-    end
-
-    H1 & H2 & H3 & H4 --> I(Robot Movement)
-```
+| State | Condition to Enter | Action Taken in State | Condition to Exit | Next State | 
+|-------|--------------------|-----------------------|-------------------|------------| 
+| IDLE | OpMode Start / Termination | Robot runs with `handleFieldCentricDrive()` | `gamepad1.b` is pressed | ACTIVE | 
+| ACTIVE | `gamepad1.b` press from IDLE | Repeatedly calls `findGoalTag()` and `driveTowardsAprilTag(`) | 1. `ftcPose.range` is met (success). 2. `gamepad1.b pressed` (override). 3. Tag is lost (`null` detection). | IDLE | 
 
