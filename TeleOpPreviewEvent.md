@@ -86,7 +86,8 @@ This chart illustrates how the three vision inputs are independently processed u
 
 This process demonstrates sensor fusion because the final decision for robot movement (which motors get which power) is an aggregate of three distinct, simultaneous environmental measurements. 
 ### `handleAutoNavigation()` State Machine Logic 
-This logic controls the on/off state of the vision-based autonomous movement. 
+This logic controls the on/off state of the vision-based autonomous movement.  
+```
 +----------------+
 |  IDLE (MANUAL) |
 | (Default State)|
@@ -121,6 +122,7 @@ This logic controls the on/off state of the vision-based autonomous movement.
           +----------------+
           |  IDLE (MANUAL) |
           +----------------+ 
+```
 #### Detailed State Table 
 
 | State | Condition to Enter | Action Taken in State | Condition to Exit | Next State | 
