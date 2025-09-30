@@ -1,33 +1,20 @@
 ## User Instructions 
-1. Initial Robot and Field Setup
+* **Initial Robot and Field Setup**
+This OpMode relies on precise distance sensing via an AprilTag, so accurate setup is crucial. 
+* **Robot Configuration**: Ensure your robot configuration file has the following items named exactly as specified:
+    * `DcMotorEx` for the launcher: `launcher_motor`
+    * `Servo` for the gate/trigger: `launcher_gate_servo`
+* `Webcam` name (used for AprilTag detection): `Webcam 1` (or change the name in the `initializeVision()` method if your webcam is named differently). 
+* **Target Setup**: 
+  * Place a Target AprilTag ID 20 (the designated goal tag) directly in front of your launcher. 
+  * Measure and record the exact height of the tag's center relative to the ground. 
+  * Ensure the tag is flat, well-lit, and perpendicular to the expected firing trajectory. 
+* **Data Logging Permission**: On the Robot Controller phone, ensure the FTC app has **storage permissions** enabled. The OpMode will save the data to the `/FIRST/data/` folder on the robot controller.
 
-This OpMode relies on precise distance sensing via an AprilTag, so accurate setup is crucial.
-
-    Robot Configuration: Ensure your robot configuration file has the following items named exactly as specified:
-
-        DcMotorEx for the launcher: launcher_motor
-
-        Servo for the gate/trigger: launcher_gate_servo
-
-        Webcam name (used for AprilTag detection): Webcam 1 (or change the name in the initializeVision() method if your webcam is named differently).
-
-    Target Setup:
-
-        Place a Target AprilTag ID 20 (the designated goal tag) directly in front of your launcher.
-
-        Measure and record the exact height of the tag's center relative to the ground.
-
-        Ensure the tag is flat, well-lit, and perpendicular to the expected firing trajectory.
-
-    Data Logging Permission: On the Robot Controller phone, ensure the FTC app has storage permissions enabled. The OpMode will save the data to the /FIRST/data/ folder on the robot controller.
-
-2. OpMode Execution
-
-    Select the OpMode: On the Driver Station, select the OpMode named Z_Launcher Data Collector (Group: Testing).
-
-    Initialize: Press INIT on the Driver Station.
-
-    Start: Press START to begin the data collection loop. The DataLogger will open the CSV file, and the telemetry will update.
+### OpMode Execution 
+* **Select the OpMode**: On the Driver Station, select the OpMode named _Launcher Data Collector_ (Group: Test). 
+* **Initialize**: Press **INIT** on the Driver Station.
+* **Start**: Press **START** to begin the data collection loop. The `DataLogger` will open the CSV file, and the telemetry will update.
 
 3. Data Collection Procedure (Gamepad 1)
 
@@ -61,3 +48,5 @@ The data will be saved as a CSV file in the following location on your Robot Con
 * Connect your Robot Controller phone to a computer or use a file manager app 
 * Navigate to the FIRST/data directory 
 * Transfer the CSV file to your computer for analysis (e.g., in a spreadsheet program) 
+
+<[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
