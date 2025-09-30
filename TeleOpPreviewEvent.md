@@ -73,3 +73,28 @@ Here is a summary of all the gamepad buttons and sticks used in the OpMode and t
 | **D-Pad Up** | Elevator Subsystem (Placeholder) |	**Raises the Elevator/Slides** (Sets motor power to a positive value). | 
 | **D-Pad Down** | Elevator Subsystem (Placeholder) | Lowers the Elevator/Slides (Sets motor power to a negative value). | 
 
+## Control Algorithms 
+### Sensor Fusion in `driveTowardsAprilTag()` 
+### Three-Axis P-Control 
+```mermaid
+graph TD
+    subgraph AprilTag Vision System (Input Sensor Data)
+        A[Range (Distance Error)] --> |P-Gain (0.1)| B(Range Drive Power: Forward/Backward)
+        C[Bearing (Strafe Error)] --> |P-Gain (0.02)| D(Strafe Drive Power: Left/Right)
+        E[Yaw (Heading Error)] --> |P-Gain (0.015)| F(Turn Drive Power: Rotation)
+    end
+
+    subgraph Sensor Fusion & Motor Command
+        B --> G{Sum & Clip Motor Powers}
+        D --> G
+        F --> G
+
+        G --> H1[Motor Left Front]
+        G --> H2[Motor Left Back]
+        G --> H3[Motor Right Front]
+        G --> H4[Motor Right Back]
+    end
+
+    H1 & H2 & H3 & H4 --> I(Robot Movement)
+```
+
