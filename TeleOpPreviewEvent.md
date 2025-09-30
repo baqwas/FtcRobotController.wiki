@@ -147,4 +147,12 @@ Once AutoNav is active, the robot is in a closed-loop control system. **The joys
 | **All Joysticks** | **No Effect** | The `handleFieldCentricDrive(`) module is bypassed when `isAutoNavActive` is true. Do not attempt to move the robot with the sticks. | The robot ignores all manual drive inputs. | 
 | **B Button** (Once) | **Override/Cancel** | Press this button if the robot is moving incorrectly, if you need to reposition manually, or if the target tag becomes obscured. | Immediately stops all drive motors and returns control to the joysticks. This is your safety stop. | 
 
-
+#### Success and Exit 
+The Auto-Navigation sequence ends automatically when the robot successfully reaches the target distance (within 0.5 inches of PRESET inches away from the tag). 
+* **Indicator**: The robot will stop moving, and the telemetry will show "_AutoNav Status: Reached Target Position!_"
+* **Next Step**: Once the robot stops, control is automatically returned to the `handleFieldCentricDrive()` module, and the joysticks are immediately re-enabled for manual driving. 
+#### Drive Controls (When AutoNav is OFF) 
+When AutoNav is **NOT** active (default mode), you have full Field-Centric Control: 
+* **Left Stick**: Movement (Forward/Backward and Strafe) 
+* **Right Stick X**: Rotation 
+* **A Button**: Reset the robot's Forward direction (Yaw). This is essential for maintaining accurate Field-Centric movement.
