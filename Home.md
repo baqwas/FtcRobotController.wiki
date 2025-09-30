@@ -25,6 +25,7 @@ Some OpModes for training:
 * Robot
 * Sensor
 * Utility
+  * [Launcher Data Collector](https://github.com/baqwas/FtcRobotController/wiki/LauncherDataCollector)
 * [Vision](https://github.com/baqwas/FtcRobotController/wiki/Vision)
 
 ## State Machine 
