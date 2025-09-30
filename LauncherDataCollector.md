@@ -4,7 +4,7 @@ This OpMode relies on precise distance sensing via an AprilTag, so accurate setu
 * **Robot Configuration**: Ensure your robot configuration file has the following items named exactly as specified:
     * `DcMotorEx` for the launcher: `launcher_motor`
     * `Servo` for the gate/trigger: `launcher_gate_servo`
-* `Webcam` name (used for AprilTag detection): `Webcam 1` (or change the name in the `initializeVision()` method if your webcam is named differently). 
+    * `Webcam` name (used for AprilTag detection): `Webcam 1` (or change the name in the `initializeVision()` method if your webcam is named differently). 
 * **Target Setup**: 
   * Place a Target AprilTag ID 20 (the designated goal tag) directly in front of your launcher. 
   * Measure and record the exact height of the tag's center relative to the ground. 
