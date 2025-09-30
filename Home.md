@@ -239,10 +239,10 @@ This table maps the common button names used in the FTC SDK (which primarily use
 | right_trigger | R2 / RT | Analog input, often for speed scaling or smooth control | 
 | left_stick_x | Left Stick (X-axis) | Mecanum Strafe (side-to-side movement) | 
 | left_stick_y | Left Stick (Y-axis) | Mecanum Drive (forward/backward movement) |
+| right_stick_x | Right Stick (X-axis) | Mecanum Turn (rotation/yaw) | 
+| right_stick_y | Right Stick (Y-axis) | Secondary mechanism control (e.g., fine lift control) | 
+| left_stick_button | L3 / Left Stick Click | Toggle or quick reset function | 
+| right_stick_button | R3 / Right Stick Click | Toggle or quick reset function | 
 
-right_stick_x	Right Stick (X-axis)	Mecanum Turn (rotation/yaw).
-right_stick_y	Right Stick (Y-axis)	Secondary mechanism control (e.g., fine lift control).
-left_stick_button	L3 / Left Stick Click	Toggle or quick reset function.
-right_stick_button	R3 / Right Stick Click	Toggle or quick reset function.
 start	Options	Used to start or exit certain sub-modes (like the alliance selection in your TeleOpPreviewEvent.java).
 back	Share / Select	Used for utility functions or mode switching.
