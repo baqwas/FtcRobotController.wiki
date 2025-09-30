@@ -22,13 +22,13 @@ The OpMode operates using a state machine controlled by Gamepad 1. The telemetry
 
 | Action | Button | Function | 
 |--------|--------|----------| 
-| Adjust Velocity (Fine) | D-Pad Up/Down | Changes the Target Velocity by ± 5 ticks/s. | 
-| Adjust Velocity (Coarse) | Bumpers (L/R) | Changes the Target Velocity by ± 50 ticks/s. |
-| START LAUNCH | B | Transitions from IDLE to SPINNING_UP. | 
-| FIRE | B (Press again) | After the motor spins up for at least 1 second, press B again to trigger the FIRING sequence. |
-| LOG SUCCESS | A | Marks the shot as a SUCCESS (1), logs the data (Velocity, Range, Voltage), and resets for the next run. | 
-| LOG FAILURE | X | Marks the shot as a FAILURE (0), logs the data, and resets for the next run. | 
-| EXIT OpMode | Y | Gracefully stops the OpMode and closes the data log file. Always use Y to prevent data corruption. | 
+| **Adjust Velocity (Fine)** | **D-Pad Up/Down** | Changes the Target Velocity by **± 5 ticks/s**. | 
+| **Adjust Velocity (Coarse)** | **Bumpers (L/R)** | Changes the Target Velocity by **± 50 ticks/s**. |
+| **START LAUNCH** | **B** | Transitions from `IDLE` to `SPINNING_UP`. | 
+| **FIRE** | **B** (Press again) | After the motor spins up for at least 1 second, press **B** again to trigger the `FIRING` sequence. |
+| **LOG SUCCESS** | **A** | Marks the shot as a **SUCCESS (1)**, logs the data (Velocity, Range, Voltage), and resets for the next run. | 
+| **LOG FAILURE** | **X** | Marks the shot as a **FAILURE (0)**, logs the data, and resets for the next run. | 
+| **EXIT OpMode** | **Y** | Gracefully stops the OpMode and closes the data log file. Always use **Y** to prevent data corruption. | 
 
 ### Interpreting Telemetry
 The Driver Station telemetry provides live feedback: 
