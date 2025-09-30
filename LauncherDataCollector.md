@@ -48,5 +48,9 @@ The data will be saved as a CSV file in the following location on your Robot Con
 * Connect your Robot Controller phone to a computer or use a file manager app 
 * Navigate to the FIRST/data directory 
 * Transfer the CSV file to your computer for analysis (e.g., in a spreadsheet program) 
+* Append the model number of launcher motor for reference purposes
+  * Plan for the future when you will have the option to evaluate the performance of different motors
+  * While the data column for the motor will be constant, when the opportunity arises to compare different motors, you will be prepared
+
 
 <[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
