@@ -1,7 +1,7 @@
 The `AutoPreviewEventFusion.java` OpMode is built on the concept of Sensor Fusion to achieve robust autonomous robot navigation. It primarily uses a Dead Reckoning Odometry system, stabilized by an Inertial Measurement Unit (IMU), and enhanced by AprilTag Vision for high-precision alignment. 
 Here are the basic concepts employed in the OpMode: 
 1. **Localization** (Sensor Fusion) 
-The robot determines its position (robotX, robotY, robotHeading) using a blend of sensor data: 
+The robot determines its position (_robotX_, _robotY_, _robotHeading_) using a blend of sensor data: 
 * **Dead Reckoning Odometry**: This is implemented in the `updateOdometry()` method.
   It calculates the robot's change in position (_deltaX_Field_, _deltaY_Field_) by tracking the change in encoder ticks on the four drive motors. This is the Primary source of linear displacement data. 
   It uses a Mecanum-based approximation to estimate forward/backward (Axial) and sideways (_Lateral_/_Strafe_) movement in the robot's local frame.
