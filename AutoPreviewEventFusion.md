@@ -7,10 +7,10 @@ The robot determines its position (_robotX_, _robotY_, _robotHeading_) using a b
   It uses a Mecanum-based approximation to estimate forward/backward (Axial) and sideways (_Lateral_/_Strafe_) movement in the robot's local frame.
 * **IMU Stabilization**: The robotHeading is updated directly by reading the Yaw angle from the IMU. 
   The IMU provides a highly reliable, instantaneous, and non-drifting rotation measurement, which is crucial for accurately projecting the local encoder movement onto the Field Frame (the real world). 
-* **AprilTag Correction** (Optional Fusion): The correctPosition() stub shows how the robot can use an absolute pose derived from a visible AprilTag to instantly correct or "reset" the drift accumulated in the encoder-based robotX and robotY position. This provides a periodic, absolute reference to prevent long-term error. 
+* **AprilTag Correction** (Optional Fusion): The `correctPosition()` stub shows how the robot can use an absolute pose derived from a visible AprilTag to instantly correct or "reset" the drift accumulated in the encoder-based robotX and robotY position. This provides a periodic, absolute reference to prevent long-term error. 
 2. Navigation and Control 
 The OpMode uses a high-level Field-Centric P-Controller to execute movement and path following: 
-* **Waypoint Navigation**: The primary movement function is driveToWaypoint(Waypoint target). It takes a target coordinate (x, y, heading) and continuously drives the robot toward it. 
+* **Waypoint Navigation**: The primary movement function is `driveToWaypoint(Waypoint target)`. It takes a target coordinate (x, y, heading) and continuously drives the robot toward it. 
 * **Field-Centric Control**: The control loop calculates the position error (dx, dy) and then transforms this desired field movement vector into a robot-relative movement vector (_axial_, _lateral_) using the robot's current IMU-based robotHeading. 
 * **P-Controller** (Proportional Control): Movement and turning powers are calculated based on the error multiplied by a proportional gain (P_DRIVE_GAIN, P_TURN_GAIN). The greater the error (_distance_ or _angle_), the faster the robot moves/turns. 
 3. Computer Vision 
