@@ -20,6 +20,7 @@ For the autonomous routine to function correctly, the following constants and in
 #### Alliance-Specific & Field Configuration 
 
 | Constant / Variable | Description | Value Needed | 
+|---------------------|-------------|--------------| 
 | targetAprilTagID | The ID of the field AprilTag associated with the scoring zone for the selected alliance. | RED: RED_GOAL_TAG_ID (24) BLUE: BLUE_GOAL_TAG_ID (20) | 
 | redPos1Waypoint / bluePos1Waypoint | Initial Robot Pose (X, Y, Heading) set in runOpMode(). This must correspond to the actual starting location on the field for the chosen alliance/position. | Field coordinate values (inches/degrees) based on FTC field geometry.
 imu.resetYaw()	The IMU is reset to align its zero point with the heading of the starting waypoint (e.g., 90° for Red, -90° for Blue). | 
