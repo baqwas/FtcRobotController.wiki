@@ -23,7 +23,18 @@ For the autonomous routine to function correctly, the following constants and in
 |---------------------|-------------|--------------| 
 | targetAprilTagID | The ID of the field AprilTag associated with the scoring zone for the selected alliance. | RED: RED_GOAL_TAG_ID (24) BLUE: BLUE_GOAL_TAG_ID (20) | 
 | redPos1Waypoint / bluePos1Waypoint | Initial Robot Pose (X, Y, Heading) set in runOpMode(). This must correspond to the actual starting location on the field for the chosen alliance/position. | Field coordinate values (inches/degrees) based on FTC field geometry.
-imu.resetYaw()	The IMU is reset to align its zero point with the heading of the starting waypoint (e.g., 90° for Red, -90° for Blue). | 
+imu.resetYaw()	The IMU is reset to align its zero point with the heading of the starting waypoint (e.g., 90° for Red, -90° for Blue). |  Performed automatically in runOpMode(). | 
+#### Robot-Specific Calibration 
+These constants are critical for accurate dead-reckoning (Odometry) and must be precisely calibrated for the robot's physical characteristics. 
+
+| Constant | Description | Initialization Requirement | 
+|----------|-------------|----------------------------| 
+| TICKS_PER_MOTOR_REV | The encoder ticks reported for one full motor shaft rotation. | Must match your specific motor/encoder combination (e.g., 537.7 for 20:1 motor). | 
+| WHEEL_DIAMETER_INCHES | The physical diameter of the drive wheels. | Must match your wheels (e.g., 4.0 inches). | 
+| DRIVE_GEAR_REDUCTION | The ratio of the motor shaft speed to the wheel speed (typically 1.0 for direct drive). | Must match any external gearing between the motor and wheel. | 
+| TICKS_PER_INCH | Calculated value used to convert encoder ticks to physical distance. | Derived from the three values above. | 
+| CAMERA_OFFSET_X/CAMERA_OFFSET_Y | The physical offset (in inches) of the camera lens relative to the robot's center of rotation. | Must be measured and set for AprilTag targeting accuracy. | 
+
 
 
 <[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
