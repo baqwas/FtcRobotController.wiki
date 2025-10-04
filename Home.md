@@ -20,6 +20,7 @@ Some OpModes for training:
 * Match 
   * Autonomous 
     * [AutoPreviewEvent](https://github.com/baqwas/FtcRobotController/wiki/AutoPreviewEvent) 
+    * [AutoPreviewEventFusion](https://github.com/baqwas/FtcRobotController/wiki/AutoPreviewEventFusion) 
   * TeleOp
     * [TeleOpPreviewEvent]() 
 * Robot
