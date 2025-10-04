@@ -1,5 +1,29 @@
-### User Interface Instructions 
-This autonomous OpMode, "Preview Event Fusion Auto", requires the user to select the Alliance Color and the Starting Position on the field before the match begins. 
+The `AutoPreviewEventFusion.java` OpMode is built on the concept of Sensor Fusion to achieve robust autonomous robot navigation. It primarily uses a Dead Reckoning Odometry system, stabilized by an Inertial Measurement Unit (IMU), and enhanced by AprilTag Vision for high-precision alignment. 
+Here are the basic concepts employed in the OpMode: 
+1. Localization (Sensor Fusion) 
+The robot determines its position (robotX, robotY, robotHeading) using a blend of sensor data: 
+* **Dead Reckoning Odometry**: This is implemented in the updateOdometry() method.
+  It calculates the robot's change in position (deltaX_Field, deltaY_Field) by tracking the change in encoder ticks on the four drive motors. This is the Primary source of linear displacement data. 
+  It uses a Mecanum-based approximation to estimate forward/backward (Axial) and sideways (Lateral/Strafe) movement in the robot's local frame.
+* **IMU Stabilization**: The robotHeading is updated directly by reading the Yaw angle from the IMU. 
+  The IMU provides a highly reliable, instantaneous, and non-drifting rotation measurement, which is crucial for accurately projecting the local encoder movement onto the Field Frame (the real world). 
+* **AprilTag Correction** (Optional Fusion): The correctPosition() stub shows how the robot can use an absolute pose derived from a visible AprilTag to instantly correct or "reset" the drift accumulated in the encoder-based robotX and robotY position. This provides a periodic, absolute reference to prevent long-term error. 
+2. Navigation and Control 
+The OpMode uses a high-level Field-Centric P-Controller to execute movement and path following: 
+* **Waypoint Navigation**: The primary movement function is driveToWaypoint(Waypoint target). It takes a target coordinate (x, y, heading) and continuously drives the robot toward it. 
+* **Field-Centric Control**: The control loop calculates the position error (dx, dy) and then transforms this desired field movement vector into a robot-relative movement vector (axial, lateral) using the robot's current IMU-based robotHeading. 
+* **P-Controller** (Proportional Control): Movement and turning powers are calculated based on the error multiplied by a proportional gain (P_DRIVE_GAIN, P_TURN_GAIN). The greater the error (distance or angle), the faster the robot moves/turns. 
+3. Computer Vision 
+AprilTags are used for both initial robot path determination and final, precise scoring alignment: 
+* **Path Selection** (Obelisk Scan): The `SCAN_OBELISK` state uses the `scanForAprilTag(-1)` to identify a field-side AprilTag (the Obelisk) to determine which scoring zone to target, typically used to detect game element randomization. 
+* **Targeted Alignment** (DRIVE_TO_GOAL): This state switches from the odometry-based waypoint movement to AprilTag-Feedback Control. The `AprilTagMovementController` class uses the detected tag's pose (Range, Bearing, X-Error) to directly calculate the drive, strafe, and turn powers needed to approach and align precisely with the goal, ensuring accurate scoring within a small `DISTANCE_TOLERANCE`. 
+4. Program Structure 
+The autonomous operation is managed by a structured Finite State Machine (FSM): 
+* **States**: The RobotState enumeration defines a clean sequence of actions (e.g., `SCAN_OBELISK`, `DRIVE_TO_GOAL`, `LAUNCH`, `LEAVE_LAUNCH_LINE`). 
+* **Execution Flow**: The `runAutonomousRoutine()` method contains a main while loop with a switch statement that ensures the robot completes one state's task (like arriving at a waypoint or completing a scan) before transitioning to the next state. 
+* **Pre-Match Selection**: The `while (!isStarted() && !isStopRequested())` loop allows the drive team to use Gamepad 1 to select the starting Alliance and Position, customizing the robot's path before the match begins. 
+### User Interface Instructions  
+This autonomous OpMode, _Preview Event Fusion Auto_, requires the user to select the Alliance Color and the Starting Position on the field before the match begins. 
 ### Pre-Match Setup and Selection 
 Use Gamepad 1 to make the following selections while the OpMode is initialized and awaiting the **START** command: 
 
