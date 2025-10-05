@@ -155,7 +155,7 @@ The Auto-Navigation sequence ends automatically when the robot successfully reac
 * **Next Step**: Once the robot stops, control is automatically returned to the `handleFieldCentricDrive()` module, and the joysticks are immediately re-enabled for manual driving. 
 #### Drive Controls (When AutoNav is OFF) 
 When AutoNav is **NOT** active (default mode), you have full Field-Centric Control: 
-* **Left Stick**: Movement (Forward/Backward and Strafe) 
+* **Left Stick**: Movement (**Y** for Forward/Backward and **X** for Strafe) 
 * **Right Stick X**: Rotation 
 * **A Button**: Reset the robot's Forward direction (Yaw). This is essential for maintaining accurate Field-Centric movement.
 ## Robot Control during TeleOp 
