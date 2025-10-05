@@ -9,7 +9,7 @@ The process workflow in this OpMode follows the standard _LinearOpMode_ lifecycl
 * The OpMode sends an "_Initialized_" status to the Driver Station via `telemetry.addData()`, providing user feedback that the program has loaded successfully. 
 #### Waiting for Match Start 
 * The program pauses its execution at the `waitForStart()` method. 
-* This is a blocking call that stops all further code execution until the user presses the "Play" button on the Driver Station. 
+* This is a blocking call that stops all further code execution until the user presses the **Play** button on the Driver Station. 
 #### Main Control Loop 
 * After `waitForStart()` returns, the program checks the `opModeIsActive()` condition. 
 * The `while (opModeIsActive())` loop begins, which is the core of the TeleOp period. 
