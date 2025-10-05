@@ -22,7 +22,7 @@ Some OpModes for training:
     * [AutoPreviewEvent](https://github.com/baqwas/FtcRobotController/wiki/AutoPreviewEvent) 
     * [AutoPreviewEventFusion](https://github.com/baqwas/FtcRobotController/wiki/AutoPreviewEventFusion) 
   * TeleOp
-    * [TeleOpPreviewEvent]() 
+    * [TeleOpPreviewEvent](https://github.com/baqwas/FtcRobotController/wiki/TeleOpPreviewEvent) 
 * Robot
 * Sensor
 * Utility
