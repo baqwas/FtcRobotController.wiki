@@ -66,11 +66,11 @@ Here is a summary of all the gamepad buttons and sticks used in the OpMode and t
 | Button/Stick | Function/Subsystem | Action | 
 |--------------|--------------------|--------| 
 | **Left Trigger (LT)** | Intake Subsystem | Controls the **Intake** motor power for collecting artifacts. (Power is proportional to trigger press) | 
-| **Right Trigger (RT)** | Intake Subsystem	| Controls the **Outtake** (reversing the intake motor) to reject artifacts. (Power is proportional to trigger press) | 
+| **Right Trigger (RT)** | Intake Subsystem | Controls the **Outtake** (reversing the intake motor) to reject artifacts. (Power is proportional to trigger press) | 
 | **X Button** | Launcher Subsystem | **Starts the Launcher Spin-Up** (sets the `DcMotorEx` to the velocity calculated for the target distance). Also used to return to the `SPINNING_UP` state from `RELOADING`. | 
 | **B Button** | Launcher Subsystem | **Fires the Artifact**. Once the launcher is spinning, this opens the `servoGate` to launch the artifact. | 
 | **Y Button** | Launcher Subsystem | **Emergency Stop/Shutdown** for the launcher, forcing it back to the `IDLE` state and setting motor velocity to zero. | 
-| **D-Pad Up** | Elevator Subsystem (Placeholder) |	**Raises the Elevator/Slides** (Sets motor power to a positive value). | 
+| **D-Pad Up** | Elevator Subsystem (Placeholder) | **Raises the Elevator/Slides** (Sets motor power to a positive value). | 
 | **D-Pad Down** | Elevator Subsystem (Placeholder) | Lowers the Elevator/Slides (Sets motor power to a negative value). | 
 
 ## Control Algorithms 
@@ -160,13 +160,14 @@ When AutoNav is **NOT** active (default mode), you have full Field-Centric Contr
 * **A Button**: Reset the robot's Forward direction (Yaw). This is essential for maintaining accurate Field-Centric movement.
 ## Robot Control during TeleOp 
 This section summarizes all controls for the Gamepad 1 Operator (Drive) and the Gamepad 2 Operator (Mechanisms) during the TeleOp period. 
-### Pre-Start Configuration (prior to selecting START) 
+### Pre-Start Configuration (prior to selecting **START**) 
 Action Required by Gamepad 1 Driver: Select the Alliance Color 
 
-Control	Action	Note
-B Button	Select Red Alliance	Sets the launcher target to the RED_GOAL_TAG_ID (e.g., 3).
-X Button	Select Blue Alliance	Sets the launcher target to the BLUE_GOAL_TAG_ID (e.g., 5).
-Telemetry Check	Verify Selection	Look at the Driver Station telemetry to confirm "Selected Alliance" and "Goal Tag ID" are correct before pressing START. 
+| Control | Action | Note | 
+|---------|--------|------| 
+| B Button | Select Red Alliance | Sets the launcher target to the `RED_GOAL_TAG_ID` (e.g., 24). | 
+| X Button | Select Blue Alliance | Sets the launcher target to the `BLUE_GOAL_TAG_ID` (e.g., 20). | 
+| Telemetry Check | Verify Selection | Look at the Driver Station telemetry to confirm "Selected Alliance" and "Goal Tag ID" are correct before pressing **START**. | 
 ### Gamepad 1: Drivetrain and Navigation (Primary Driver) 
 This gamepad controls the movement of the robot using Field-Centric Drive and initiates the automated targeting sequence. 
 
@@ -176,7 +177,7 @@ This gamepad controls the movement of the robot using Field-Centric Drive and in
 | **Right Stick (X-Axis)** | **Rotation (Yaw)** | Rotates the robot in place around the center axis. | 
 | **A Button** | **Reset Yaw** | **CRITICAL**: Press this button when the robot is facing the desired "Forward" direction to re-align the Field-Centric coordinate system. | 
 | **B Button** | **Auto-Navigation Toggle** | **Press 1**: Activates AutoNav. Robot stops manual input and uses AprilTag vision to automatically drive to a fixed distance (6 inches) from the Alliance GOAL tag. **Press 2 (or on Success)**: Deactivates AutoNav and returns control to the joysticks. | 
-| **All Joysticks** | **DISABLED** | **NOTE**: When AutoNav is **ACTIVE**, the joysticks are ignored. Use the B button to cancel and regain control. | 
+| **All Joysticks** | **DISABLED** | **NOTE**: When AutoNav is **ACTIVE**, the joysticks are ignored. Use the **B** button to cancel and regain control. | 
 ### Gamepad 2: Mechanisms and Subsystems (Secondary Driver) 
 This gamepad controls the intake, velocity-controlled launcher, and the elevator slides. 
 
