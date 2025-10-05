@@ -192,7 +192,7 @@ This gamepad controls the intake, velocity-controlled launcher, and the elevator
 | **D-Pad Up** | **Elevator Raise** | Runs the elevator motor to raise the linear slides. (_Currently uses power control; future versions will use encoder positions_). | 
 | **D-Pad Down** | **Elevator Lower** | Runs the elevator motor to lower the linear slides. (_Currently uses power control; future versions will use encoder positions_). | 
 #### Important Operational Notes 
-* **Velocity Control is Distance-Based**: The velocity the launcher spins at (when pressing X) is not fixed. It is calculated in real-time based on the distance (Range) to the Alliance GOAL tag. If the tag is not visible, it will spin at a default velocity corresponding to 36 inches.
+* **Velocity Control is Distance-Based**: The velocity the launcher spins at (when pressing **X**) is not fixed. It is calculated in real-time based on the distance (Range) to the Alliance GOAL tag. If the tag is not visible, it will spin at a default velocity corresponding to 36 inches.
 
 * **Telemetry is Your Friend**: Always monitor the Driver Station telemetry screen, especially when using AutoNav, to see the robot's current **Yaw**, **AutoNav Mode**, and the **Launcher Velocity** being targeted.
 
