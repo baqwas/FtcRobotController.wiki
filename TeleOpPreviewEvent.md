@@ -194,4 +194,24 @@ This gamepad controls the intake, velocity-controlled launcher, and the elevator
 
 * **Telemetry is Your Friend**: Always monitor the Driver Station telemetry screen, especially when using AutoNav, to see the robot's current **Yaw**, **AutoNav Mode**, and the **Launcher Velocity** being targeted.
 
-* **Modular Safety**: The systems are designed to be non-blocking. For example, you can raise the elevator (**G2 D-Pad Up**) while the primary driver is controlling movement (**G1 Left Stick**).
+* **Modular Safety**: The systems are designed to be non-blocking. For example, you can raise the elevator (**G2 D-Pad Up**) while the primary driver is controlling movement (**G1 Left Stick**). 
+Preset or Initial Constant Values 
+The following values are hardcoded as constants or initial positions within the TeleOpPreviewEvent OpMode and may need to be calibrated or adjusted based on the robot's physical configuration, hardware setup, and field testing. 
+
+| Constant/Variable | Section | Default Value | Purpose | 
+|-------------------|---------|---------------|---------| 
+| DRIVE_SPEED | DRIVE CONSTANTS | 0.5 | Maximum speed multiplier for translational movement. | 
+| TURN_SPEED | DRIVE CONSTANTS | 0.3 | Maximum speed multiplier for rotational movement. | 
+| INTAKE_OPEN_POS | AUXILIARY CONSTANTS | 0.8 | Servo position for the intake's open state. | 
+| INTAKE_CLOSED_POS | AUXILIARY CONSTANTS | 0.2 | Servo position for the intake's closed state. | 
+| SLIDES_MAX_POWER | AUXILIARY CONSTANTS | 0.75 | Maximum power for the vertical slides motor. | 
+| TARGET_TAG_ID | VISION DECLARATIONS | 20 | The AprilTag ID the robot targets for auto-navigation and launcher velocity calculation. | 
+| K<sub>p_RANGE</sub> | `runAutoNavigation()` | 0.05 | Proportional gain for range error during AprilTag tracking. | 
+| Kp_BEARING | `runAutoNavigation()` | 0.02 | Proportional gain for bearing (strafe) error during AprilTag tracking. | 
+| Kp_YAW | `runAutoNavigation()` | 0.015 | Proportional gain for yaw (turn) error during AprilTag tracking. | 
+| targetRange | `runAutoNavigation()` | 10.0 | Desired final distance (in inches) from the target AprilTag for AutoNav. | 
+| COEFF_A | QUADRATIC COEFFICIENTS | 0.005 | Coefficient for the Range$^2$ term in the launcher velocity equation. (Requires Calibration) | 
+| COEFF_B | QUADRATIC COEFFICIENTS | 5.312 | Coefficient for the Range term in the launcher velocity equation. (Requires Calibration) | 
+| COEFF_C | QUADRATIC COEFFICIENTS | 1050.0 | Intercept term in the launcher velocity equation. (Requires Calibration) | 
+
+selectedAlliance	CONTROLS AND STATE	"RED"	Initial alliance selection before pre-match input.
