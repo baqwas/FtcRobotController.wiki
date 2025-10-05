@@ -1,7 +1,8 @@
 ## Processing Workflow 
 The process workflow in this OpMode follows the standard _LinearOpMode_ lifecycle provided by the FIRST Tech Challenge SDK. The workflow is a sequence of distinct phases: 
 * initialization, 
-* waiting for the match to start, * running the main control loop, and 
+* waiting for the match to start, 
+* running the main control loop, and 
 * termination. 
 #### Initialization Phase 
 * The `runOpMode()` method is called once when the OpMode is selected on the Driver Station. 
