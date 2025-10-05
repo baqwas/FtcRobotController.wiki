@@ -212,7 +212,7 @@ The following values are hardcoded as constants or initial positions within the 
 | K<sub>p_BEARING</sub> | `runAutoNavigation()` | 0.02 | Proportional gain for bearing (strafe) error during AprilTag tracking. | 
 | K<sub>p_YAW</sub> | `runAutoNavigation()` | 0.015 | Proportional gain for yaw (turn) error during AprilTag tracking. | 
 | targetRange | `runAutoNavigation()` | 10.0 | Desired final distance (in inches) from the target AprilTag for AutoNav. | 
-| COEFF_A | QUADRATIC COEFFICIENTS | 0.005 | Coefficient for the Range$^2$ term in the launcher velocity equation. (Requires Calibration) | 
-| COEFF_B | QUADRATIC COEFFICIENTS | 5.312 | Coefficient for the Range term in the launcher velocity equation. (Requires Calibration) | 
-| COEFF_C | QUADRATIC COEFFICIENTS | 1050.0 | Intercept term in the launcher velocity equation. (Requires Calibration) | 
+| COEFF_A | QUADRATIC COEFFICIENTS | 0.005 | Coefficient for the Range<sup>2</sup> term in the launcher velocity equation. (_Requires Calibration_) | 
+| COEFF_B | QUADRATIC COEFFICIENTS | 5.312 | Coefficient for the Range term in the launcher velocity equation. (_Requires Calibration_) | 
+| COEFF_C | QUADRATIC COEFFICIENTS | 1050.0 | Intercept term in the launcher velocity equation. (_Requires Calibration_) | 
 | selectedAlliance | CONTROLS AND STATE | **RED** | Initial alliance selection before pre-match input. |
