@@ -150,4 +150,4 @@ graph TD
     H -- No --> AA[Stop OpMode];
 ```
 
-<[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
+<[prev](https://github.com/baqwas/FtcRobotController/wiki/Holonomic)> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
