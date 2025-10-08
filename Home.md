@@ -1,6 +1,6 @@
 # Welcome to the FtcRobotController wiki!
 
-This repository is a fork. As my favorite philosopher, Yogi Berra, said, "_When you come to a fork in the road, take the fork._"
+This repository is a fork. As my favorite philosopher, Yogi Berra, said, "_When you come to a fork on the road, take the fork._"
 
 Some notes for self-study:
 
