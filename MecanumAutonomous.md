@@ -90,61 +90,61 @@ graph TD
     F --> G["Wait For Start (waitForStart())"];
 
     G --> H{OpMode Is Active?};
-    H --> I[Define Waypoint 1 (e.g., Waypoint(12, 0, 0))];
-    I --> J{Call driveToWaypoint_IMU_Encoders(Waypoint 1)};
+    H --> I["Define Waypoint 1 (e.g., Waypoint(12, 0, 0))"];
+    I --> J{"Call driveToWaypoint_IMU_Encoders(Waypoint 1)"};
 
-    J --> K{driveToWaypoint_IMU_Encoders(target)};
-    K --> K1[Calculate RelativeX, RelativeY = target - robot (X,Y)];
-    K1 --> K2[Calculate targetDistance = hypot(relativeX, relativeY)];
-    K2 --> K3[Calculate angleToTarget = atan2(relativeY, relativeX)];
-    K3 --> K4[Calculate turnAngle = angleToTarget - getHeading()];
+    J --> K{"driveToWaypoint_IMU_Encoders(target)"};
+    K --> K1["Calculate RelativeX, RelativeY = target - robot (X,Y)"];
+    K1 --> K2["Calculate targetDistance = hypot(relativeX, relativeY)"];
+    K2 --> K3["Calculate angleToTarget = atan2(relativeY, relativeX)"];
+    K3 --> K4["Calculate turnAngle = angleToTarget - getHeading()"];
 
-    K4 --> L{abs(turnAngle) > HEADING_TOLERANCE?};
-    L -- Yes --> M{Call turnPID(turnAngle)};
-    L -- No --> O{abs(targetDistance) > POSITION_TOLERANCE?};
+    K4 --> L{"abs(turnAngle) > HEADING_TOLERANCE?"};
+    L -- Yes --> M{"Call turnPID(turnAngle)"};
+    L -- No --> O{"abs(targetDistance) > POSITION_TOLERANCE?"};
 
-    M --> M1[turnPID(angleChange)];
-    M1 --> M2[Set targetHeading = getHeading() + angleChange];
-    M2 --> M3{Loop: while opModeIsActive() & !timeout};
-    M3 --> M4[Read currentHeading from IMU (getHeading())];
-    M4 --> M5[Calculate error = targetHeading - currentHeading];
-    M5 --> M6{abs(error) < HEADING_TOLERANCE & lastError < HEADING_TOLERANCE?};
-    M6 -- Yes --> M7[Break Loop];
-    M6 -- No --> M8[Calculate PID power];
-    M8 --> M9[Clip power, apply min_move_power];
-    M9 --> M10[Call moveRobot(0, 0, power)];
-    M10 --> M11[Update telemetry, sleep(10)];
+    M --> M1["turnPID(angleChange)"];
+    M1 --> M2["Set targetHeading = getHeading() + angleChange"];
+    M2 --> M3{"Loop: while opModeIsActive() & !timeout"};
+    M3 --> M4["Read currentHeading from IMU (getHeading())"];
+    M4 --> M5["Calculate error = targetHeading - currentHeading"];
+    M5 --> M6{"abs(error) < HEADING_TOLERANCE & lastError < HEADING_TOLERANCE?"};
+    M6 -- Yes --> M7["Break Loop"];
+    M6 -- No --> M8["Calculate PID power"];
+    M8 --> M9["Clip power, apply min_move_power"];
+    M9 --> M10["Call moveRobot(0, 0, power)"];
+    M10 --> M11["Update telemetry, sleep(10)"];
     M11 --> M3;
     M7 --> O;
 
 
-    O --> P{Call driveStraightPID(targetDistance, angleToTarget)};
-    O -- No --> S{abs(finalTurn) > HEADING_TOLERANCE?};
+    O --> P{"Call driveStraightPID(targetDistance, angleToTarget)"};
+    O -- No --> S{"abs(finalTurn) > HEADING_TOLERANCE?"};
 
-    P --> P1[driveStraightPID(distance, targetHeading)];
-    P1 --> P2[resetDriveEncoders()];
-    P2 --> P3{Loop: while opModeIsActive() & !timeout};
-    P3 --> P4[Read currentDistance from Encoders (getDistanceTraveled())];
-    P4 --> P5[Calculate driveError = distance - currentDistance];
-    P5 --> P6{abs(driveError) < POSITION_TOLERANCE & lastError < POSITION_TOLERANCE?};
+    P --> P1["driveStraightPID(distance, targetHeading)"];
+    P1 --> P2["resetDriveEncoders()"];
+    P2 --> P3{"Loop: while opModeIsActive() & !timeout"};
+    P3 --> P4["Read currentDistance from Encoders (getDistanceTraveled())"];
+    P4 --> P5["Calculate driveError = distance - currentDistance"];
+    P5 --> P6{"abs(driveError) < POSITION_TOLERANCE & lastError < POSITION_TOLERANCE?"};
     P6 -- Yes --> P7[Break Loop];
     P6 -- No --> P8[Calculate Drive PID axialPower];
-    P8 --> P9[Read currentHeading from IMU (getHeading())];
+    P8 --> P9["Read currentHeading from IMU (getHeading())"];
     P9 --> P10[Calculate Heading P-Correction yawCorrection];
     P10 --> P11[Clip axialPower, apply min_move_power];
-    P11 --> P12[Call moveRobot(axialPower, 0, yawCorrection)];
-    P12 --> P13[Update telemetry, sleep(10)];
+    P11 --> P12["Call moveRobot(axialPower, 0, yawCorrection)"];
+    P12 --> P13["Update telemetry, sleep(10)"];
     P13 --> P3;
     P7 --> S;
 
-    S --> T{Call turnPID(finalTurn)};
-    S -- No --> V[Call moveRobot(0,0,0) - Stop Robot];
+    S --> T{"Call turnPID(finalTurn)"};
+    S -- No --> V["Call moveRobot(0,0,0) - Stop Robot"];
 
     T --> M1;
-    V --> W[Display "Waypoint Reached!", sleep(100)];
-    W --> X[Update robotX, robotY, robotHeading for next Waypoint];
-    X --> Y[Define Waypoint 2 (e.g., Waypoint(0, 24, 0))];
-    Y --> Z{Call driveToWaypoint_IMU_Encoders(Waypoint 2)};
+    V --> W["Display "Waypoint Reached!", sleep(100)"];
+    W --> X["Update robotX, robotY, robotHeading for next Waypoint"];
+    X --> Y["Define Waypoint 2 (e.g., Waypoint(0, 24, 0))"];
+    Y --> Z{"Call driveToWaypoint_IMU_Encoders(Waypoint 2)"};
     Z --> K;
 
     H -- No --> AA[Stop OpMode];
