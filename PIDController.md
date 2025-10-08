@@ -36,4 +36,61 @@ For example, in an `OpMode` that uses this class for motor control, the user int
 2.  **Gamepad Controls**: The `OpMode` could map gamepad buttons to change the `PIDController`'s setpoint, enable/disable the controller, or select different operational modes. For instance, pressing a button could tell the robot to rotate to a specific angle, at which point the `PIDController` would take over.
 3.  **Code-Level Tuning**: The primary "user interface" for tuning the PID controller's performance is the `OpMode`'s source code itself. A developer would adjust the `P`, `I`, and `D` constants and then rerun the program to observe the changes in robot behavior. This iterative tuning process is a fundamental part of using a `PIDController`.
 
+```mermaid
+graph TD
+    subgraph Initialization & Setup
+        A["Call: new PIDController(Kp, Ki, Kd)] --> B[Set m_P, m_I, m_D"];
+        B --> C["m_prevError=0, m_totalError=0, m_enabled=false, etc."];
+        C --> D{"setInputRange(min, max)"};
+        D --> E{"setOutputRange(min, max)"};
+        E --> F{"setSetpoint(value)"};
+    end
+
+subgraph Core Execution Loop
+    G{"performPID() OR performPID(input)"} --> H["setInput(input) if provided"];
+    H --> I["calculate()"];
+
+    subgraph calculate Logic
+        I --> I1{"Controller Enabled? (m_enabled)"};
+        I1 -- No --> I12["Exit calculate(), m_result remains unchanged"];
+        I1 -- Yes --> I2["m_error = m_setpoint - m_input"];
+
+        I2 --> I3{"Continuous Mode?"};
+        I3 -- Yes --> I4["Adjust m_error for wrap-around (shortest route)"];
+        I3 -- No --> I5;
+
+        I4 --> I5["Check Integrator Windup Conditions"];
+        I5 --> I6{"m_totalError + m_error| * m_I within m_minimumOutput / m_maximumOutput bounds?"};
+
+        I6 -- Yes --> I7["Integrate: m_totalError += m_error"];
+        I6 -- No --> I8["Skip Integration (Anti-Windup)"];
+
+        I7 --> I9;
+        I8 --> I9["m_result = (P*error) + (I*totalError) + (D*(error - prevError))"];
+
+        I9 --> I10["m_prevError = m_error"];
+
+        I10 --> I11["Output Bounds?"];
+        I11 --> I13{"m_result| > m_maximumOutput OR < m_minimumOutput?"};
+        I13 -- Yes --> I14["Clip m_result to bounds, preserving sign"];
+        I13 -- No --> I15["m_result is final PID output"];
+        I14 --> I15;
+
+        I15 --> I12;
+        end
+    I12 --> J["Return m_result"];
+    end
+
+    subgraph Status and Control
+        K{"Call: enable()"} --> K1["m_enabled = true"];
+        L{"Call: disable()"} --> L1["m_enabled = false"];
+        M{"Call: reset()"} --> M1["disable(), m_prevError=0, m_totalError=0, m_result=0"];
+        N{"Call: onTarget()"} --> N1["Return (abs(m_error) < tolerance * input_range)"];
+    end
+
+    G --> K;
+    G --> L;
+    G --> M;
+    G --> N;
+```
 <[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
