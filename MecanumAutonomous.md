@@ -141,7 +141,7 @@ graph TD
     S -- No --> V["Call moveRobot(0,0,0) - Stop Robot"];
 
     T --> M1;
-    V --> W["Display "Waypoint Reached!", sleep(100)"];
+    V --> W["Display Waypoint Reached!"];
     W --> X["Update robotX, robotY, robotHeading for next Waypoint"];
     X --> Y["Define Waypoint 2 (e.g., Waypoint(0, 24, 0))"];
     Y --> Z{"Call driveToWaypoint_IMU_Encoders(Waypoint 2)"};
