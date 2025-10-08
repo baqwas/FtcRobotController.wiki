@@ -81,7 +81,7 @@ The autonomous routine stops after the first waypoint, as the subsequent waypoin
 
 ```mermaid
 graph TD
-    A[Start OpMode] --> B[Call initializeHardware()];
+    A[Start OpMode] --> B["Call initializeHardware()"];
 
     B --> C[Initialize Drive Motors: Map, Set Directions, Reset Encoders];
     C --> D[Initialize IMU: Map, Set Orientation, Reset Yaw to 0];
