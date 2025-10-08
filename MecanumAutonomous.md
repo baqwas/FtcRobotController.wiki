@@ -41,6 +41,43 @@ This function blocks execution until the target distance is reached:
 * **Axial PID**: Calculates the axialPower needed based on the distance error (`targetDistance−currentDistance`). 
 * **Yaw P-Control** (Correction): Calculates a yawCorrection power using simple P-control on the heading error (targetHeading−currentHeading). 
 * **Actuator**: Applies both powers to `moveRobot(axialPower, 0, yawCorrection)`. This drives the robot forward/backward while using the IMU to steer it straight. 
+Generating the user interface (UI) instructions for the MecanumAutonomous OpMode, based on the provided code and its functionality.
+
+# 🤖 User Instructions for: Preview Event Mecanum Autonomous 
+This OpMode is an Autonomous Linear OpMode used to execute a pre-programmed path for a Mecanum drive robot using PID control for precision. It relies heavily on the Control Hub's built-in IMU and the drive motor encoders. 
+## 1. OpMode Selection and Initialization 
+* Select the OpMode: On the Driver Station, scroll through the list of Autonomous OpModes and select Preview Event Mecanum Autonomous. 
+* Ensure Robot Configuration: Verify that the active robot configuration on the Control Hub matches the hardware names used in the code: 
+  * IMU is named imu (default for the Control Hub's internal IMU). 
+  * Motors are named _motorLeftFront_, _motorLeftBack_, _motorRightFront_, and _motorRightBack_. 
+  * Press **INIT**: Press the **INIT** button on the Driver Station. 
+  * Verify Status: The Driver Station telemetry should display: 
+    * _Status: Hardware Initialized & IMU Calibrated_ 
+**Note**: The IMU is reset to 0∘ during initialization, setting the robot's current forward-facing direction as the starting orientation. 
+## 2. Robot Placement and Preparation 
+Before pressing "Start," the robot must be correctly positioned for the autonomous path defined in the code. 
+* **Placement**: Place the robot at the designated starting position and orientation for the autonomous sequence (_e.g._, (0,0) and 0∘ relative to the field). 
+* **Crucial Step**: _Orientation_: Ensure the robot is facing the exact direction intended to be 0∘. Since the code calls `imu.resetYaw()` during initialization, any rotation applied after initialization will be tracked by the IMU. 
+## 3. Execution 
+* Press START: Press the START button on the Driver Station. 
+* Monitoring Telemetry: Monitor the telemetry output for real-time status and debugging information during movement: 
+
+| Telemetry Field | Description |
+|-----------------|-------------|
+| Status | Shows the current stage: "Turning to Face Target," "Driving Straight," "Final Turn," or "Waypoint Reached!" | 
+| Turn Error | The angular error (in degrees) remaining during a turnPID segment. | 
+| Dist Error (in) | The distance error (in inches) remaining during a driveStraightPID segment. | 
+| Heading Error (deg) | The angular error the PID system is correcting while driving straight (used for yaw correction). | 
+
+#### Autonomous Sequence Flow 
+The OpMode is hardcoded to perform the following sequential movements (based on the current code): 
+* Waypoint 1 Movement: Calls `driveToWaypoint_IMU_Encoders(12, 0, 0)`. 
+* The robot calculates the path to (12,0) (12 inches forward). 
+Since it starts at (0,0) facing 0∘ and the target is on the X-axis facing 0∘, it will likely skip the initial turn and execute a straight drive for 12 inches, maintaining 0∘ heading, then stop. 
+#### Sequence End: 
+The autonomous routine stops after the first waypoint, as the subsequent waypoint logic (secondTarget) is currently commented out or incomplete.
+
+🛑 **Safety Note**: The code uses placeholder PID constants and motor/wheel specifications. Be prepared to E-STOP the robot immediately if it behaves erratically (_e.g._, spins out of control or drives too aggressively).
 
 ```mermaid
 graph TD
