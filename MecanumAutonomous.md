@@ -87,7 +87,7 @@ graph TD
     C --> D[Initialize IMU: Map, Set Orientation, Reset Yaw to 0];
     D --> E[Set robotX=0, robotY=0, robotHeading=IMU_Reading];
     E --> F[Display Hardware Initialized & IMU Calibrated];
-    F --> G[Wait For Start (waitForStart())];
+    F --> G["Wait For Start (waitForStart())"];
 
     G --> H{OpMode Is Active?};
     H --> I[Define Waypoint 1 (e.g., Waypoint(12, 0, 0))];
