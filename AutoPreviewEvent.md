@@ -104,23 +104,48 @@ The uploaded OpMode defines a series of initial Waypoints that serve as key navi
 | LEAVEPOS1 | -48 | 24 | 0 | 
 
 ## User Guide: 
-### Driver Hub Interface 
-Pre-Match Setup 
-* Select OpMode: 
-  On the Driver Hub, select the AutoPreviewEvent OpMode from the list. 
-* Choose Alliance: 
-  Before pressing START, the telemetry screen will display a message prompting you to choose your alliance. 
-* Press X or □ on Gamepad 1 for the Red Alliance. 
-* Press B or ○ on Gamepad 1 for the Blue Alliance. 
-The Driver Hub's telemetry will update to show your current selection. 
-During the Autonomous Period 
-Once you press START, the OpMode will begin executing. The telemetry on the Driver Hub will provide real-time feedback on the robot's status and performance. This is critical for debugging and tuning. 
+These instructions detail the procedure for selecting the team's autonomous strategy (Alliance and Starting Position) before the match begins, and what to expect during the autonomous period. 
+1. OpMode Selection (Before Match) 
+   1. **Select the OpMode**: On the Driver Hub, scroll through the list of Autonomous OpModes (left pane, left drop-down) and select **Preview Event** 
+   2. **Press INIT**: Press the **INIT** button. The Status pane will display: 
+```
+Status: Ready for Selection 
+```
+2. Strategy Selection (using Gamepad1) 
+While the robot is initialized and waiting for the match to start, the drive team must use **Gamepad 1** to select Alliance color and starting position. 
 
-The telemetry will show the following information:
-* **Current State**: The current state of the robot's FSM (e.g., FIND_OBELISK, DRIVE_TO_GOAL). 
-* **Current Location**: The robot's estimated position and heading in the field's coordinate system (e.g., X=12.5, Y=24.1, Heading=90.3). 
-* **Target Waypoint**: The robot's current target position and heading for its navigation. 
-* **Error**: The difference between the robot's current location and its target (e.g., X=-0.5, Y=1.2, Heading=1.5). These values represent how far the robot is from its target. 
-* **Motor Power**: The calculated power values being sent to the drive motors for axial (forward/backward), lateral (strafe), and yaw (turning) movement. 
+| Setting | Gamepad Button | Status Message | 
+|---------|----------------|----------------| 
+| Alliance: **RED** | **X** Square □ | `Alliance: RED` | 
+| Alliance: **BLUE** | **B** Circle ◯ | `Alliance: BLUE` | 
+| Position: **POS1** | **D-Pad UP** | `Position: POS1` | 
+| Position: **POS2** | **D-Pad RIGHT** | `Position: POS2` | 
+| Position: **POS3** | **D-Pad DOWN** | `Position: POS3` |  
+
+_Example Selection_: If you press **B** and **D-Pad Up**, the status message will be: `Current selection: Alliance: BLUE, Position: POS1` 
+
+3. Camera Stream Check 
+Check the camera stream 
+
+4. **Execution Sequence (after match start) 
+Once the match timer starts, and you press **START**, the robot will follow this sequence: 
+
+| Phase | Description | Key Action/Message | 
+|-------|-------------|--------------------| 
+| **Phase 1: Preparation** | The robot will identify the AprilTag ID | `Status: Initialized - Target Tag ID: 20` | 
+| **Phase 2: Drive to Goal (Alignment) | The robot attempts to find AprilTag ID 20 (the target goal) and uses a P-Control loop to drive, strafe, and turn for alignment. | **Searching**: `Status: Searching for Tag ID 20...` **Tracking**: Displays Camera Range, Bearing, Elevation. **End**: `Status: Target Reached!` | 
+| **Phase 3: Launch ARTIFACTS** | The robot executes a placeholder launch sequence. | `Status: PHASE 3: Launching Artifacts... ACTION: LAUNCHING ARTIFACTS @ 1.00 power` | 
+| **Phase 4: Strafe** | The robot moves left using a time-based command. | `Status: PHASE 4: Strafing Left 12 inches...` | 
+| **Phase 5: Complete** | The robot stops all movement and the program ends. | `Status: Autonomous Complete.` | 
+
+#### Important Notes 
+- **Mecanum Drive**: The code assumes a standard Mecanum configuration with a reversed direction for the Left motors (`motorLeftFront and motorLeftBack`). 
+- **Placeholder Movement**: The strafeLeft(12.0, 0.4) function is a time-based movement and will not be accurate across different battery levels or floor surfaces. It is a simplified placeholder till the Programming team is ready to assume greater responsibilities. 
+- **Camera Name**: The code looks for a webcam named `Webcam 1`. If the camera is named differently in the configuration then an Exception will be raised. 
+- **Vision Failure**: If the visionPortal fails to initialize for any reason, the robot will skip Phase 2 and move directly to Phase 3 (Launch Artifacts).
+- **Starting Position**: Need to test all three starting positions. 
+
+
+
 
 <[prev]()> <[home](https://github.com/baqwas/FtcRobotController/wiki)>
