@@ -125,7 +125,7 @@ While the robot is initialized and waiting for the match to start, the drive tea
 _Example Selection_: If you press **B** and **D-Pad Up**, the status message will be: `Current selection: Alliance: BLUE, Position: POS1` 
 
 3. Camera Stream Check 
-Check the camera stream 
+Check the camera stream  
 
 4. **Execution Sequence (after match start) 
 Once the match timer starts, and you press **START**, the robot will follow this sequence: 
@@ -133,7 +133,7 @@ Once the match timer starts, and you press **START**, the robot will follow this
 | Phase | Description | Key Action/Message | 
 |-------|-------------|--------------------| 
 | **Phase 1: Preparation** | The robot will identify the AprilTag ID | `Status: Initialized - Target Tag ID: 20` | 
-| **Phase 2: Drive to Goal (Alignment) | The robot attempts to find AprilTag ID 20 (the target goal) and uses a P-Control loop to drive, strafe, and turn for alignment. | **Searching**: `Status: Searching for Tag ID 20...` **Tracking**: Displays Camera Range, Bearing, Elevation. **End**: `Status: Target Reached!` | 
+| **Phase 2: Drive to Goal (Alignment)** | The robot attempts to find AprilTag ID 20 (the target goal) and uses a P-Control loop to drive, strafe, and turn for alignment. | **Searching**: `Status: Searching for Tag ID 20...` **Tracking**: Displays Camera Range, Bearing, Elevation. **End**: `Status: Target Reached!` | 
 | **Phase 3: Launch ARTIFACTS** | The robot executes a placeholder launch sequence. | `Status: PHASE 3: Launching Artifacts... ACTION: LAUNCHING ARTIFACTS @ 1.00 power` | 
 | **Phase 4: Strafe** | The robot moves left using a time-based command. | `Status: PHASE 4: Strafing Left 12 inches...` | 
 | **Phase 5: Complete** | The robot stops all movement and the program ends. | `Status: Autonomous Complete.` | 
