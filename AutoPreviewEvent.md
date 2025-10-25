@@ -105,13 +105,13 @@ The uploaded OpMode defines a series of initial Waypoints that serve as key navi
 
 ## User Guide: 
 These instructions detail the procedure for selecting the team's autonomous strategy (Alliance and Starting Position) before the match begins, and what to expect during the autonomous period. 
-1. OpMode Selection (Before Match) 
+1. **OpMode Selection (Before Match)** 
    1. **Select the OpMode**: On the Driver Hub, scroll through the list of Autonomous OpModes (left pane, left drop-down) and select **Preview Event** 
    2. **Press INIT**: Press the **INIT** button. The Status pane will display: 
 ```
 Status: Ready for Selection 
 ```
-2. Strategy Selection (using Gamepad1) 
+2. **Strategy Selection (using Gamepad1)** 
 While the robot is initialized and waiting for the match to start, the drive team must use **Gamepad 1** to select Alliance color and starting position. 
 
 | Setting | Gamepad Button | Status Message | 
@@ -124,10 +124,10 @@ While the robot is initialized and waiting for the match to start, the drive tea
 
 _Example Selection_: If you press **B** and **D-Pad Up**, the status message will be: `Current selection: Alliance: BLUE, Position: POS1` 
 
-3. Camera Stream Check 
-Check the camera stream  
+3. **Camera Stream Check** 
+   Check the camera stream  
 
-4. **Execution Sequence (after match start) 
+4. **Execution Sequence (after match start)** 
 Once the match timer starts, and you press **START**, the robot will follow this sequence: 
 
 | Phase | Description | Key Action/Message | 
