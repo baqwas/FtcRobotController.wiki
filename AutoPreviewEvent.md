@@ -124,8 +124,13 @@ While the robot is initialized and waiting for the match to start, the drive tea
 
 _Example Selection_: If you press **B** and **D-Pad Up**, the status message will be: `Current selection: Alliance: BLUE, Position: POS1` 
 
-3. **Camera Stream Check** 
-   Check the camera stream  
+3. **Camera Stream Check** DO NOT SKIP THIS STEP at the start of the match 
+
+   1. **Open the Drop-Down Menu**: On the Driver Hub, in the upper-right corner of the user interface, tap the **three-dot ellipsis menu (⋮)** 
+   2. **Select Camera Stream**: Scroll down the list and select `Camera Stream` 
+   3. **Refresh the Image**: If necessary, manual touch the image display area on the screen 
+   4. **Confirm AprilTag Detection**: If the AprilTag is in view, its ID will be displayed. If there is no image, repeat step 3 or you may have to adjust the camera view to improve the light incidence. **DO NOT** tell the FTA or Head Referee that you are ready until you can detect a valid AprilTag ID.
+   5. **Exit the Preview**: After the AprilTag ID is correctly identified, open the three-dot menu and select Camera Stream again to toggle off the preview mode. The OpMode will now be ready for you to start the match and you may not inform the FTA or Head Referee that you are ready. 
 
 4. **Execution Sequence (after match start)** 
 Once the match timer starts, and you press **START**, the robot will follow this sequence: 
