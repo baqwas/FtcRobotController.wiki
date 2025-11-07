@@ -1,39 +1,23 @@
-# Mecanum Encoder Test 
-    Query successful
+# Mecanum Encoder Test  
+Here is the user documentation for running the MecanumEncoderTest.java OpMode, which will help you quickly verify motor direction and encoder function for your four drive motors. 
 
-That's an excellent utility OpMode for diagnosing drivetrain issues! Here is the user documentation for running the MecanumEncoderTest.java OpMode, which will help you quickly verify motor direction and encoder function for your four drive motors.
+## ⚙️ Mecanum Encoder Test OpMode Documentation 
+This OpMode, titled Mecanum Encoder Test, is designed to isolate and test the direction and encoder function of each motor in a Mecanum drive train using the Gamepad's D-Pad. 
+1. 📋 Prerequisites and Setup 
+Before running the OpMode, ensure your hardware is configured correctly in the FTC Robot Controller app. 
+  - *Motor Configuration*: All four drive motors must be named exactly as follows in the hardware configuration: 
+    - motorLeftFront
+    - motorRightFront 
+    - motorLeftBack 
+    - motorRightBack 
+  - *Code-Based Direction Setting*: The current code is set up with an assumption that the first two motors in the array (`motorLeftFront` and `motorRightFront`) need to be reversed to account for typical Mecanum wheel orientation on the robot. 
+    - Index 0 (`motorLeftFront`): Set to REVERSE 
+    - Index 1 (`motorRightFront`): Set to REVERSE 
+    - Index 2 (`motorLeftBack`): Set to FORWARD 
+    - Index 3 (`motorRightBack`): Set to FORWARD 
 
-⚙️ Mecanum Encoder Test OpMode Documentation
-
-This OpMode, titled Mecanum Encoder Test, is designed to isolate and test the direction and encoder function of each motor in a Mecanum drive train using the Gamepad's D-Pad.
-
-1. 📋 Prerequisites and Setup
-
-Before running the OpMode, ensure your hardware is configured correctly in the FTC Robot Controller app.
-
-    Motor Configuration: All four drive motors must be named exactly as follows in the hardware configuration:
-
-        motorLeftFront
-
-        motorRightFront
-
-        motorLeftBack
-
-        motorRightBack
-
-    Code-Based Direction Setting: The current code is set up with an assumption that the first two motors in the array (motorLeftFront and motorRightFront) need to be reversed to account for typical Mecanum wheel orientation on the robot.
-
-        Index 0 (motorLeftFront): Set to REVERSE
-
-        Index 1 (motorRightFront): Set to REVERSE
-
-        Index 2 (motorLeftBack): Set to FORWARD
-
-        Index 3 (motorRightBack): Set to FORWARD
-
-2. 🎮 OpMode Execution and Controls
-
-    Select the OpMode: On the Driver Station, select Mecanum Encoder Test from the TeleOp menu.
+2. 🎮 OpMode Execution and Controls 
+Select the OpMode: On the Driver Station, select Mecanum Encoder Test from the TeleOp menu.
 
     Initialize: Press the INIT button. Telemetry should show "Initialization Complete."
 
